@@ -51,6 +51,8 @@ return [
             ['label' => '백링크', 'icon' => 'backlink', 'href' => route('services.seo.sub', ['sub' => 'backlinks'])],
         ],
         '제작·지원' => [
+            // 홈페이지 제작 랜딩(/lp/website) — 광고 랜딩을 사이트 안에서도 쓰게(제스토 2026-12-08). 헤더·모바일·푸터에 함께 나간다
+            ['label' => '홈페이지 제작', 'icon' => 'layers', 'href' => route('lp.website')],
             ['label' => '워드프레스 제작·운영', 'icon' => 'wordpress', 'href' => route('services.show', ['slug' => 'wordpress'])],
             ['label' => '마케팅 지원사업', 'icon' => 'support', 'href' => route('services.marketing-support')],
         ],

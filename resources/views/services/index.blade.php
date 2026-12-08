@@ -96,6 +96,11 @@
                         <p>검색 결과부터 답변엔진과 생성형 AI의 인용 가능성까지 디지털 자산을 만듭니다.</p>
                         <span>검색 자산 구축 보기 →</span>
                     </a>
+                    <a class="subcard" href="{{ route('lp.website') }}">
+                        <strong>홈페이지 제작</strong>
+                        <p>기획·디자인·개발에 SEO·GEO 기본 설정까지 넣어, 검색과 AI 답변에서 발견되는 사이트를 만듭니다.</p>
+                        <span>구성·견적 문의 보기 →</span>
+                    </a>
                     <a class="subcard" href="{{ route('services.show', ['slug' => 'wordpress']) }}">
                         <strong>워드프레스 제작·운영</strong>
                         <p>검색엔진이 읽고 고객이 행동할 수 있는 마케팅 기반의 웹사이트를 구축합니다.</p>

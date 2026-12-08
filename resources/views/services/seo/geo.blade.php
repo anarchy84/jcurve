@@ -368,6 +368,38 @@
             </div>
         </section>
 
+        {{-- 닥터SEO(Dr.Seo, docseo.co.kr) 안내 — 2026-12-08 제스토 지시. 기존 구역·문장은 그대로 두고 이 구역만 추가했다. 설명은 docseo.co.kr/geo-services/ 에 있는 내용 --}}
+        <section id="geo-drseo" class="landing__section landing__section--dark has-orb">
+            <div class="landing__inner landing__inner--wide">
+                <span class="landing__eyebrow">Dr.Seo</span>
+                <h2 class="landing__head">병원·쇼핑몰 GEO는 닥터SEO에서</h2>
+                <p class="landing__body">닥터SEO(Dr.Seo)는 제이커브인터렉티브가 운영하는 SEO·GEO 컨설팅 전문 사이트입니다. 업종마다 AI에게 묻는 질문이 다르기 때문에, 병원과 쇼핑몰은 진단 항목과 글의 기준을 따로 두고 진행합니다.</p>
+                <div class="landing__split">
+                    <div class="landing__panel">
+                        <h3>병원 GEO</h3>
+                        <ul>
+                            <li>진료 과목·지역 질문으로 AI 노출 진단</li>
+                            <li>의료광고 규정을 지키는 글 작성</li>
+                            <li>여러 곳에 흩어진 병원 정보 맞추기</li>
+                        </ul>
+                    </div>
+                    <div class="landing__panel">
+                        <h3>쇼핑몰 GEO</h3>
+                        <ul>
+                            <li>추천 질문으로 AI 노출 진단</li>
+                            <li>상품 정보 정비</li>
+                            <li>브랜드 신뢰 신호 확보</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="cta-row" style="margin-top:32px;">
+                    <a class="btn-primary" href="https://docseo.co.kr/geo-services/" target="_blank" rel="noopener">닥터SEO GEO 서비스 ↗</a>
+                    <a class="btn-ghost" href="https://docseo.co.kr/" target="_blank" rel="noopener">사이트 무료 진단 받기 ↗</a>
+                </div>
+                <p class="landing__note">닥터SEO는 (주)제이커브인터렉티브가 운영합니다. 새 창으로 열립니다. 특정 생성형 AI의 언급·추천을 보장하지 않는다는 기준은 같습니다.</p>
+            </div>
+        </section>
+
         <section id="geo-faq" class="landing__section landing__section--light">
             <div class="landing__inner">
                 <span class="landing__eyebrow">FAQ</span>

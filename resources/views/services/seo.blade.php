@@ -224,6 +224,40 @@
             </div>
         </section>
 
+        {{-- 닥터SEO(Dr.Seo, docseo.co.kr) 안내 — 2026-12-08 제스토 지시. 기존 구역·문장은 그대로 두고 이 구역만 추가했다. 설명은 그 사이트 첫 화면·메뉴에 있는 내용 --}}
+        <section id="seo-drseo" class="landing__section landing__section--dark has-orb">
+            <div class="landing__inner landing__inner--wide">
+                <span class="landing__eyebrow">Dr.Seo</span>
+                <h2 class="landing__head">SEO·GEO 컨설팅 전문 브랜드, 닥터SEO</h2>
+                <p class="landing__body">닥터SEO(Dr.Seo)는 제이커브인터렉티브가 운영하는 기업 SEO·GEO 컨설팅 전문 사이트입니다. 사이트 주소를 넣으면 현재 상태를 무료로 진단해 볼 수 있고, SEO·GEO·백링크 서비스의 진행 방식을 한곳에서 확인할 수 있습니다.</p>
+                <div class="landing__split">
+                    <div class="landing__panel">
+                        <h3>닥터SEO에서 할 수 있는 것</h3>
+                        <ul>
+                            <li>사이트 주소로 시작하는 무료 진단</li>
+                            <li>구글·네이버 SEO 컨설팅 안내</li>
+                            <li>병원·쇼핑몰 업종에 맞춘 GEO 안내</li>
+                            <li>백링크·홈페이지 제작 서비스 안내</li>
+                        </ul>
+                    </div>
+                    <div class="landing__panel">
+                        <h3>이럴 때 먼저 들러 보세요</h3>
+                        <ul>
+                            <li>상담 전에 우리 사이트 상태부터 보고 싶다.</li>
+                            <li>병원·쇼핑몰처럼 업종 특성이 뚜렷하다.</li>
+                            <li>AI 답변에서 브랜드가 어떻게 나오는지 궁금하다.</li>
+                            <li>SEO와 GEO를 같이 진행할 곳을 찾고 있다.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="cta-row" style="margin-top:32px;">
+                    <a class="btn-primary" href="https://docseo.co.kr/" target="_blank" rel="noopener">닥터SEO 바로가기 ↗</a>
+                    <a class="btn-ghost" href="https://docseo.co.kr/seo/" target="_blank" rel="noopener">닥터SEO의 SEO 서비스 ↗</a>
+                </div>
+                <p class="landing__note">닥터SEO는 (주)제이커브인터렉티브가 운영합니다. 새 창으로 열립니다.</p>
+            </div>
+        </section>
+
         <section id="seo-fit" class="landing__section landing__section--parchment">
             <div class="landing__inner landing__inner--wide">
                 <span class="landing__eyebrow">Fit Check</span>

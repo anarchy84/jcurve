@@ -7,7 +7,7 @@
 --}}
 @php
     $jcMenu = require resource_path('views/partials/jc/menu.php');
-    $jcMarketingActive = request()->is('services*');
+    $jcMarketingActive = request()->is('services*') || request()->is('lp/website');
     $jcOpsActive = request()->is('solutions*');
     $jcSupportActive = request()->is('support*');
     $jcTop = [

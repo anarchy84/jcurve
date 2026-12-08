@@ -31,5 +31,5 @@ Route::view('/self-marketing/shopping', 'pages.self-marketing-shopping')->name('
 // 옛 랜딩 주소 → /self-marketing 영구 이동(301). Route::view 가 아니지만 같은 화면을 두 주소로 띄우지 않으려는 예외(JC-RELEASE-A)
 Route::permanentRedirect('/lp/self-marketing', '/self-marketing')->name('lp.self-marketing');
 
-// 홈페이지 제작 · SEO · GEO 랜딩 (2026-12-08 제스토 지시). 광고 랜딩이면서 검색에도 노출 — 색인 허용, 사이트맵(config/seo.php)·llms 등록. 상단 메뉴는 아직 미포함.
+// 홈페이지 제작 · SEO · GEO 랜딩 (2026-12-08 제스토 지시). 광고 랜딩이면서 검색에도 노출 — 색인 허용, 사이트맵(config/seo.php)·llms 등록, 메뉴(partials/jc/menu.php 제작·지원)·서비스 전체 보기에서 연결.
 Route::view('/lp/website', 'pages.website-landing')->name('lp.website');

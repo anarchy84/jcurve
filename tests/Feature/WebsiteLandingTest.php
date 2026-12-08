@@ -61,6 +61,27 @@ class WebsiteLandingTest extends TestCase
         $this->assertSame('noindex, nofollow', $this->xpath($this->get('/lp/website')->getContent())->evaluate('string(//head/meta[@name="robots"]/@content)'));
     }
 
+    public function test_landing_is_reachable_from_the_site_menu_and_services_index(): void
+    {
+        $url = route('lp.website');
+
+        // 공용 메뉴(헤더 메가메뉴 · 모바일 메뉴 · 푸터)는 모든 화면에 나간다 — 첫 화면과 관련 서비스 화면에서 확인한다.
+        foreach (['/', '/seo/', '/wordpress-agency/', '/contact-us/'] as $path) {
+            $xpath = $this->xpath($this->get($path)->assertOk()->getContent());
+            $this->assertGreaterThanOrEqual(1, $xpath->query('//header//a[@href="'.$url.'" and contains(normalize-space(.), "홈페이지 제작")]')->length, $path.' header');
+            $this->assertGreaterThanOrEqual(1, $xpath->query('//footer//a[@href="'.$url.'" and normalize-space(.)="홈페이지 제작"]')->length, $path.' footer');
+        }
+
+        // 서비스 전체 보기에 카드가 있고, 기존 워드프레스 카드는 그대로다.
+        $services = $this->xpath($this->get('/services')->assertOk()->getContent());
+        $this->assertSame(1, $services->query('//main//a[contains(@class, "subcard") and @href="'.$url.'"]')->length);
+        $this->assertSame(1, $services->query('//main//a[contains(@class, "subcard")]/strong[normalize-space(.)="워드프레스 제작·운영"]')->length);
+
+        // 랜딩에 있을 때 헤더의 「마케팅 서비스」가 현재 위치로 표시된다.
+        $landing = $this->get('/lp/website')->assertOk()->getContent();
+        $this->assertMatchesRegularExpression('/aria-current="page"[^>]*>\s*마케팅 서비스|마케팅 서비스[^<]*<\/a>/u', $landing);
+    }
+
     public function test_landing_shows_no_prices_and_no_invented_reviews(): void
     {
         $html = $this->get('/lp/website')->assertOk()->getContent();

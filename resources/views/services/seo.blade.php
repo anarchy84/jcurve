@@ -53,6 +53,7 @@
                 <p class="landing__lead">키워드 몇 개를 올리는 일이 아닙니다. 검색엔진이 사이트를 읽고, 사용자의 질문과 연결하고, 믿을 만한 정보로 판단할 수 있도록 기술·콘텐츠·신뢰 근거를 함께 정비합니다.</p>
                 <div class="cta-row">
                     <a class="btn-primary" href="{{ route('contact') }}">SEO 진단 요청</a>
+                    <a class="btn-ghost" href="{{ route('resources.index') }}">SEO·GEO 제안서 받기 →</a>
                 </div>
                 </div>
                 <figure class="jc-nc-hero">@include('partials.jc.nc.hero', ['name' => 'seo'])</figure>
@@ -309,6 +310,7 @@
                 <p class="landing__lead" style="text-align:center;color:var(--muted-on-dark);">사이트 URL과 중요 서비스, 확보하고 싶은 검색 유입을 알려주세요. 기술·콘텐츠·신뢰 중 어디부터 볼지 정리하겠습니다.</p>
                 <div class="cta-row">
                     <a class="btn-primary" href="{{ route('contact') }}">SEO 진단 요청</a>
+                    <a class="btn-ghost" href="{{ route('resources.index') }}">SEO·GEO 제안서 받기 →</a>
                 </div>
             </div>
         </section>

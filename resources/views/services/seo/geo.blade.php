@@ -75,6 +75,7 @@
                 <div class="cta-row">
                     <a class="btn-primary" href="{{ route('contact') }}">GEO 진단 요청</a>
                     <a class="btn-ghost" href="{{ route('seo.check') }}">무료 GEO·AEO 자가진단 →</a>
+                    <a class="btn-ghost" href="{{ route('resources.index') }}">GEO 제안서 받기 →</a>
                 </div>
             </div>
         </section>
@@ -428,6 +429,7 @@
                 <div class="cta-row">
                     <a class="btn-primary" href="{{ route('contact') }}">GEO 진단 요청</a>
                     <a class="btn-ghost" href="{{ route('seo.check') }}">무료 GEO·AEO 자가진단 →</a>
+                    <a class="btn-ghost" href="{{ route('resources.index') }}">GEO 제안서 받기 →</a>
                 </div>
             </div>
         </section>

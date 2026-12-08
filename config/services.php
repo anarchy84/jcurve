@@ -47,4 +47,9 @@ return [
         'secret_key' => env('TURNSTILE_SECRET_KEY'),
     ],
 
+    // 새 리드(자료 받기) 알림. 슬랙 Incoming Webhook 주소를 넣으면 켜진다 — 비어 있으면 알림 없이 DB 에만 저장.
+    'lead_webhook' => [
+        'url' => env('LEAD_WEBHOOK_URL'),
+    ],
+
 ];

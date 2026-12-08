@@ -38,21 +38,24 @@ class ResourceFileTest extends TestCase
         parent::tearDown();
     }
 
-    public function test_guest_download_redirects_to_login(): void
+    public function test_guest_download_without_contact_redirects_to_form(): void
     {
+        // 2026-12-08: 비회원 받기는 「연락처 남기기」를 거쳐야 한다(로그인 대신).
         $file = $this->storedFile();
 
-        $this->get(route('resources.download', $file))->assertRedirect(route('login'));
+        $this->get(route('resources.download', $file))
+            ->assertRedirect(route('resources.index').'#resource-form');
         $this->assertSame(0, $file->fresh()->download_count);
     }
 
-    public function test_guest_opening_download_link_returns_to_list_after_login(): void
+    public function test_guest_opening_download_link_lands_on_list_and_member_login_returns_to_list(): void
     {
-        // 공유받은 받기 주소를 바로 열어도 로그인 뒤 파일 응답 화면에 갇히지 않고 목록으로 온다.
+        // 공유받은 받기 주소를 바로 열면 자료실 폼으로 온다. 거기서 회원이 로그인하면 목록으로 돌아온다.
         $file = $this->storedFile();
         $member = $this->member();
 
-        $this->get(route('resources.download', $file))->assertRedirect(route('login'));
+        $this->get(route('resources.download', $file))->assertRedirect(route('resources.index').'#resource-form');
+        $this->get(route('resources.index'))->assertOk();
         $this->post('/login', ['email' => $member->email, 'password' => 'password'])
             ->assertRedirect(route('resources.index'));
     }
@@ -288,7 +291,7 @@ class ResourceFileTest extends TestCase
             ->assertOk()
             ->assertSee('공개 소개서')
             ->assertDontSee('숨긴 자료')
-            ->assertSee('로그인하고 받기')
+            ->assertSee('연락처 남기기')
             ->assertSee('href="'.route('login').'"', false)
             ->assertDontSee(route('resources.download', $file), false)
             ->assertDontSee($file->path, false);

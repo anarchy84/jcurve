@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\LeadController as AdminLeadController;
 use App\Http\Controllers\Admin\ResourceFileController as AdminResourceFileController;
 use App\Http\Controllers\Community\BoardController;
 use App\Http\Controllers\Community\CommentController;
@@ -107,16 +108,24 @@ Route::get('/seo/{insight:slug}', [InsightController::class, 'show'])
         '경쟁자를-압도하는-6가지-고급-링크-구축-전략',
     ]);
 
-// PDF 자료실 — 목록은 공개, 받기는 로그인 회원, 올리기·삭제는 관리자(users.role = admin).
-// 메일 발송이 꺼져 있어 인증 메일이 안 가므로 'verified'는 걸지 않는다.
+// PDF 자료실 — 목록은 공개. 받기는 「연락처 남기기(리드 저장)」를 한 세션 또는 로그인 회원(2026-12-08 변경).
+// 올리기·삭제는 관리자(users.role = admin). 메일 발송이 꺼져 있어 'verified'는 걸지 않는다.
 Route::get('/resources', [ResourceFileController::class, 'index'])->name('resources.index');
+Route::post('/resources/request', [ResourceFileController::class, 'requestAccess'])
+    ->middleware([ProtectAgainstSpam::class, 'throttle:5,1'])->name('resources.request');
 Route::get('/resources/{resourceFile}/download', [ResourceFileController::class, 'download'])
-    ->middleware(['auth', 'throttle:30,1'])->name('resources.download');
+    ->middleware(['throttle:30,1'])->name('resources.download');
 
 Route::middleware(['auth', 'admin'])->prefix('admin/resources')->name('admin.resources.')->group(function () {
     Route::get('/', [AdminResourceFileController::class, 'index'])->name('index');
     Route::post('/', [AdminResourceFileController::class, 'store'])->name('store');
     Route::delete('/{resourceFile}', [AdminResourceFileController::class, 'destroy'])->name('destroy');
+});
+
+// 리드(문의·자료 받기) 목록·엑셀 받기 — 관리자만
+Route::middleware(['auth', 'admin'])->prefix('admin/leads')->name('admin.leads.')->group(function () {
+    Route::get('/', [AdminLeadController::class, 'index'])->name('index');
+    Route::get('/export', [AdminLeadController::class, 'export'])->name('export');
 });
 
 Route::get('/dashboard', function () {

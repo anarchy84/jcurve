@@ -15,9 +15,10 @@
         <div class="jc-wrap">
             <nav class="jc-crumb" aria-label="현재 위치"><a href="{{ route('home') }}">홈</a><span aria-hidden="true">/</span><a href="{{ route('resources.index') }}">PDF 자료실</a><span aria-hidden="true">/</span><span aria-current="page">관리</span></nav>
             <h1 id="admin-resources-title" class="jc-display jc-h1--page">자료실 관리</h1>
-            <p class="jc-lead">PDF를 올리면 자료실 목록에 바로 보이고, 로그인한 회원만 내려받을 수 있습니다.</p>
+            <p class="jc-lead">PDF를 올리면 자료실 목록에 바로 보입니다. 방문자는 연락처를 남긴 뒤에, 회원은 로그인하면 바로 내려받을 수 있습니다.</p>
             <div class="jc-support-links">
                 <a href="{{ route('resources.index') }}"><x-jc.icon name="layers" />자료실 목록 보기</a>
+                <a href="{{ route('admin.leads.index') }}"><x-jc.icon name="mail" />리드 목록</a>
             </div>
         </div>
     </section>

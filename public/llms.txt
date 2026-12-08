@@ -17,6 +17,8 @@
 - [SEO 컨설팅](https://j-curve.co.kr/seo/): 구글·네이버 검색엔진 최적화
 - [AEO 답변엔진 최적화](https://j-curve.co.kr/services/seo/aeo): 질문에 답하는 콘텐츠 구조
 - [GEO 생성엔진 최적화](https://j-curve.co.kr/services/seo/geo): AI가 읽을 수 있는 페이지 정보와 엔티티 정비, 고정한 질문으로 언급률·인용률 비교
+- [GEO 칼럼](https://j-curve.co.kr/insights/category/geo): GEO(생성엔진 최적화)의 뜻과 SEO와의 차이, GEO 최적화 순서, GEO 업체를 고르는 기준, AI 검색 최적화와 llms.txt를 다룬 글 모음
+- [AEO 칼럼](https://j-curve.co.kr/insights/category/aeo): AEO(답변엔진 최적화)의 뜻, AEO와 GEO의 차이, 질문에 답하는 콘텐츠 구조를 만드는 방법을 다룬 글 모음
 - [무료 SEO·GEO·AEO 진단](https://j-curve.co.kr/seo-check): 주소 하나로 온페이지와 AI 답변 최적화 점검
 - [백링크 서비스](https://j-curve.co.kr/seo-backlinks/)
 - [퍼포먼스 마케팅](https://j-curve.co.kr/services/performance-marketing): 네이버 GFA, 페이스북·인스타그램, 유튜브 광고

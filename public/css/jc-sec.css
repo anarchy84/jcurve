@@ -297,3 +297,17 @@ body.jc-site .jc-hfaq__item p { margin: 0 0 12px; font-size: 15px; line-height: 
 body.jc-site .jc-hfaq__item a, body.jc-site .jc-hfaq__more a { font-size: 14px; font-weight: 600; color: #1E3AFF; }
 body.jc-site .jc-hfaq__more { margin-top: 24px; }
 @media (max-width: 640px) { body.jc-site .jc-hfaq { grid-template-columns: 1fr; } body.jc-site .jc-hfaq__item { padding: 20px; } }
+
+/* ── 칼럼 본문의 넓은 비교표 (2026-12-08, GEO·AEO 칼럼) ──────────────────────────
+   칸이 4개인 표는 휴대폰에서 칸이 좁아져 영어 낱말이 글자 단위로 쪼개진다(Googl/ebot).
+   표에 class="jc-tbl" 이 있을 때만 칸 최소 폭을 주고 표를 옆으로 넘긴다 — 옛 칼럼의 표는 그대로 둔다.
+   (.jc-prose table 은 이미 display:block; overflow-x:auto 라 넘친 만큼 표 안에서만 스크롤된다) */
+@media (max-width: 760px) {
+    .jc-prose table.jc-tbl th,
+    .jc-prose table.jc-tbl td { min-width: 7.5em; overflow-wrap: break-word; word-break: keep-all; }
+    .jc-prose table.jc-tbl th:first-child,
+    .jc-prose table.jc-tbl td:first-child { min-width: 5.5em; }
+    /* 설명이 가장 긴 마지막 칸은 넓게 — 좁으면 그 칸만 길어져 다른 칸에 빈 공간이 크게 생긴다 */
+    .jc-prose table.jc-tbl th:last-child,
+    .jc-prose table.jc-tbl td:last-child { min-width: 14em; }
+}

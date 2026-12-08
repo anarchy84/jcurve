@@ -1,0 +1,79 @@
+<p>GEO 최적화는 ① 측정 질문과 기준선 → ② 접근 → ③ 읽기 → ④ 이해 → ⑤ 답이 되는 콘텐츠 → ⑥ 반복 측정 순서로 진행합니다. 순서가 중요한 이유는 앞 단계가 막혀 있으면 뒤 단계에 들인 노력이 보이지 않기 때문입니다. AI 크롤러가 들어오지 못하는 사이트에는 글을 아무리 더해도 답변에 반영되기 어렵습니다.</p>
+
+<h2>1단계 — 무엇을 측정할지부터 정합니다</h2>
+<p>고객이 AI에게 실제로 물을 만한 질문을 정하고, 손대기 전의 답변을 기록해 둡니다. 이 기록이 기준선입니다. 기준선이 없으면 나중에 달라진 것이 작업 때문인지 판단할 수 없습니다. 질문 설계와 지표는 <a href="/insights/geo-성과-측정-언급률-인용률-지표">GEO 성과 측정 방법</a>에 정리해 두었습니다.</p>
+
+<h2>2단계 — AI가 사이트에 접근할 수 있나요?</h2>
+<p>가장 먼저 확인할 것은 막고 있지 않은지입니다. robots.txt, 방화벽의 봇 차단 규칙, 접속 대기열 화면이 AI 크롤러를 돌려보내는 경우가 있습니다. 서비스마다 크롤러 이름과 역할이 다릅니다.</p>
+<table class="jc-tbl">
+<thead><tr><th>서비스</th><th>답변·검색에 쓰는 크롤러</th><th>학습 쪽 제어</th><th>알아 둘 점</th></tr></thead>
+<tbody>
+<tr><td><strong>구글 검색(AI 개요·AI 모드)</strong></td><td>Googlebot</td><td>Google-Extended(크롤러가 아니라 robots.txt에 적는 제어 값)</td><td>막으면 모델 학습과 함께 Gemini 앱처럼 검색 밖 서비스의 답변 근거에서도 빠집니다. 구글 검색과 AI 개요 노출에는 영향이 없다고 구글이 밝힙니다</td></tr>
+<tr><td><strong>ChatGPT 검색</strong></td><td>OAI-SearchBot</td><td>GPTBot</td><td>OAI-SearchBot을 막은 사이트는 ChatGPT 검색 답변에 표시되지 않습니다(이동용 링크로는 나올 수 있습니다)</td></tr>
+<tr><td><strong>Claude</strong></td><td>Claude-SearchBot</td><td>ClaudeBot</td><td>사용자의 요청으로 페이지를 여는 Claude-User가 따로 있습니다</td></tr>
+<tr><td><strong>Perplexity</strong></td><td>PerplexityBot</td><td>—</td><td>PerplexityBot은 모델 학습용 수집에 쓰지 않는다고 안내합니다</td></tr>
+<tr><td><strong>네이버 검색(AI 브리핑)</strong></td><td>Yeti</td><td>—</td><td>AI 전용 크롤러를 따로 안내하지 않습니다</td></tr>
+</tbody>
+</table>
+<p>학습과 답변은 따로 제어할 수 있습니다. 예를 들어 OpenAI는 학습용 GPTBot과 검색용 OAI-SearchBot을 robots.txt에서 따로 허용하거나 막을 수 있게 해 두었습니다. 구글의 경우 서치 콘솔에 있는 「Google 검색 생성형 AI 제어」가 '포함'으로 되어 있어야 AI 개요와 AI 모드에 나올 수 있습니다. 기본값은 '포함'입니다.</p>
+
+<h2>3단계 — 핵심 내용을 글자로 읽을 수 있나요?</h2>
+<ul>
+<li>상세 설명이나 가격표가 <strong>통이미지</strong>로만 올라가 있지 않은지 봅니다.</li>
+<li>핵심 정보가 <strong>처음 받는 HTML</strong> 안에 들어 있는지 봅니다. 화면이 뜬 뒤 스크립트로 채워지는 내용은 크롤러에 따라 읽히지 않을 수 있습니다.</li>
+<li>로그인이나 버튼을 눌러야 보이는 내용은 공개 페이지에도 요약을 둡니다.</li>
+</ul>
+<p>구체적인 정비 방법은 <a href="/insights/ai-답변-출처가-되는-페이지-만드는-법">AI 답변의 출처가 되는 페이지 만드는 법</a>에서 다룹니다.</p>
+
+<h2>4단계 — 올바르게 이해할 수 있나요?</h2>
+<ul>
+<li><strong>대표 주소</strong> — 같은 내용의 주소가 여러 개면 하나를 대표로 정합니다.</li>
+<li><strong>제목과 설명</strong> — 페이지마다 그 페이지가 답하는 내용을 적습니다. 모든 페이지에 같은 문장을 넣지 않습니다.</li>
+<li><strong>회사 정보 일치</strong> — 회사명·주소·연락처·서비스 이름을 사이트 안에서 같은 표현으로 씁니다.</li>
+<li><strong>화면과 같은 구조화 데이터</strong> — 화면에 없는 내용을 코드에만 적지 않습니다.</li>
+</ul>
+<p>구글은 생성형 AI 검색에 구조화 데이터가 필수는 아니며 따로 넣어야 할 특별한 마크업도 없다고 설명합니다. 그래도 화면과 일치하는 기본 구조화 데이터는 검색 전체를 위해 유지하는 편이 좋습니다.</p>
+
+<h2>5단계 — 질문에 답이 되는 콘텐츠를 더합니다</h2>
+<p>1단계에서 정한 질문 가운데 우리 사이트에 답이 없는 것을 찾아 채웁니다. 결론을 먼저 쓰고, 직접 확인한 사실과 근거를 붙이고, 조건과 예외를 밝힙니다. 구글은 누구나 쓸 수 있는 흔한 내용이 아니라 경험과 전문성이 담긴 고유한 콘텐츠를 강조합니다.</p>
+<p>반대로 구글이 공식 안내에서 "하지 않아도 된다"고 밝힌 것도 있습니다.</p>
+<table>
+<thead><tr><th>흔히 권하는 것</th><th>구글의 설명</th></tr></thead>
+<tbody>
+<tr><td>llms.txt 같은 AI 전용 파일</td><td>구글 검색은 이 파일을 쓰지 않습니다. 만들어도 구글 검색의 노출이나 순위에는 영향이 없습니다</td></tr>
+<tr><td>콘텐츠를 잘게 쪼개기</td><td>AI가 이해하도록 글을 작은 조각으로 나눌 필요가 없습니다</td></tr>
+<tr><td>AI만을 위해 다시 쓰기</td><td>생성형 AI 검색용으로 따로 정해진 글쓰기 방식은 없습니다</td></tr>
+<tr><td>진짜가 아닌 언급 늘리기</td><td>꾸며 낸 언급을 여기저기 만드는 것은 보기만큼 도움이 되지 않습니다</td></tr>
+<tr><td>구조화 데이터에 매달리기</td><td>생성형 AI 검색의 필수 조건이 아닙니다</td></tr>
+</tbody>
+</table>
+<p>AI가 질문을 여러 갈래로 펼쳐 검색한다는 점을 노려 갈래마다 페이지를 찍어 내는 방식은 구글 스팸 정책의 「확장된 콘텐츠 악용」에 해당할 수 있습니다.</p>
+
+<h2>6단계 — 같은 질문으로 반복해 측정합니다</h2>
+<p>AI 답변은 물을 때마다 달라집니다. 같은 질문을 주 단위로 반복해 묻고 흐름으로 판단합니다. 구글 서치 콘솔에는 AI 개요와 AI 모드에서 생긴 노출·클릭을 보여 주는 「생성형 AI 실적 보고서」(Generative AI performance report)가 있습니다. Bing 웹마스터 도구도 2026년 2월에 AI 실적(AI Performance) 항목을 공개했습니다. 직접 물어 기록한 결과와 이런 보고서를 함께 봅니다.</p>
+
+<h2>자주 묻는 질문</h2>
+<h3>GEO 최적화는 얼마나 걸리나요?</h3>
+<p>정해진 기간을 말하기 어렵습니다. 접근·읽기·이해 단계의 수정은 사이트에 반영하면 끝나지만, AI 답변에 반영되는 시점은 각 서비스가 페이지를 다시 수집하는 주기에 달려 있습니다. 그래서 반영일을 기록해 두고 몇 주의 흐름으로 봅니다.</p>
+<h3>GEO 최적화를 직접 할 수 있나요?</h3>
+<p>접근과 읽기 단계는 직접 점검할 수 있습니다. robots.txt를 열어 AI 크롤러를 막고 있지 않은지 보고, 핵심 설명이 이미지가 아닌 글자로 들어 있는지 확인하는 것부터 시작하면 됩니다. 측정 질문을 설계하고 반복해 기록하는 일은 손이 많이 가므로, 직접 할지 맡길지는 내부 여력에 따라 정하면 됩니다.</p>
+<h3>llms.txt부터 만들면 되나요?</h3>
+<p>우선순위가 낮습니다. 구글 검색은 llms.txt를 쓰지 않는다고 공식 문서에 적었고, 다른 AI 회사도 검색 답변에 반영한다고 밝힌 곳이 확인되지 않습니다. 접근·읽기·이해 단계를 먼저 끝낸 뒤에 만들어도 늦지 않습니다.</p>
+
+<h2>순서를 지키면 낭비가 줄어듭니다</h2>
+<p>GEO 최적화의 대부분은 새로운 기술이 아니라 빠뜨린 기본을 순서대로 채우는 일입니다. 특정 AI의 언급이나 정해진 기간 안의 변화는 약속할 수 없지만, 무엇을 고쳤고 무엇이 달라졌는지는 기록으로 남길 수 있습니다. 내 사이트의 기본 상태가 궁금하다면 <a href="/seo-check">무료 진단</a>으로 먼저 확인해 보세요. 제이커브의 진행 방식은 <a href="/services/seo/geo">GEO 생성엔진 최적화</a> 페이지에, llms.txt의 형식과 한계는 <a href="/insights/llms-txt란-만드는-법과-한계">llms.txt란?</a> 글에 있습니다.</p>
+
+<h2>참고한 자료</h2>
+<ul>
+<li><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" target="_blank" rel="noopener">구글 검색 센터, 생성형 AI 기능을 위한 웹사이트 최적화 안내</a></li>
+<li><a href="https://developers.google.com/search/docs/fundamentals/gen-ai-controls" target="_blank" rel="noopener">구글 검색 센터, 생성형 AI에 콘텐츠가 쓰이는 방식 제어</a></li>
+<li><a href="https://support.google.com/webmasters/answer/16908024" target="_blank" rel="noopener">서치 콘솔 도움말, Google 검색 생성형 AI 제어</a></li>
+<li><a href="https://developers.google.com/crawling/docs/google-extended" target="_blank" rel="noopener">구글, Google-Extended 안내</a></li>
+<li><a href="https://support.google.com/webmasters/answer/16984139" target="_blank" rel="noopener">서치 콘솔 도움말, 생성형 AI 실적 보고서</a></li>
+<li><a href="https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview" target="_blank" rel="noopener">Bing 웹마스터 블로그, AI 실적 공개 (2026년 2월)</a></li>
+<li><a href="https://developers.openai.com/api/docs/bots" target="_blank" rel="noopener">OpenAI, 크롤러 안내</a></li>
+<li><a href="https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler" target="_blank" rel="noopener">Anthropic, 크롤러 안내</a></li>
+<li><a href="https://docs.perplexity.ai/docs/resources/perplexity-crawlers" target="_blank" rel="noopener">Perplexity, 크롤러 안내</a></li>
+<li><a href="https://developers.google.com/search/docs/essentials/spam-policies" target="_blank" rel="noopener">구글 검색 센터, 스팸 정책</a></li>
+</ul>
+<p>위 자료는 2026년 12월 8일에 확인한 내용을 기준으로 했습니다.</p>

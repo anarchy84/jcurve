@@ -38,10 +38,15 @@
             'question' => 'GEO로 매출 효과까지 알 수 있나요?',
             'answer' => 'GEO 측정은 AI 답변 속 언급과 인용을 다룹니다. 유입과 전환은 고객사의 분석 도구에서 AI 서비스 유입 경로를 함께 보며 판단해야 하고, 노출 자체가 매출을 보장하지는 않습니다.',
         ],
+        [
+            'question' => 'GEO 업체는 어떤 기준으로 골라야 하나요?',
+            'answer' => '특정 AI의 노출이나 추천을 보장한다는 약속보다, 무엇을 고치고 어떻게 측정하는지를 문서로 설명하는지 확인하세요. 측정 질문과 기준선을 먼저 정하는지, 화면에 없는 내용을 코드에만 넣지 않는지, 실제 답변 원문과 인용 주소를 리포트에 남기는지가 기준입니다.',
+        ],
     ];
 @endphp
 
-@section('title', 'GEO 생성엔진 최적화 — AI가 이해하는 브랜드 정보 | 제이커브인터렉티브')
+{{-- 제목 앞에 「GEO 최적화 업체」를 더함(제스토 2026-12-08 승인). 뒤 문구 「생성엔진 최적화 — AI가 이해하는 브랜드 정보」는 예전 그대로 --}}
+@section('title', 'GEO 최적화 업체 | 생성엔진 최적화 — AI가 이해하는 브랜드 정보 | 제이커브인터렉티브')
 {{-- 위치 경로·서비스 구조화 데이터(head 에서 조립) — SEO-KW-02 (2026-11-04) --}}
 @section('sd_page', 'GEO 생성엔진 최적화')
 @section('sd_crumbs', '서비스=/services|SEO=/seo/')
@@ -398,6 +403,22 @@
                     <a class="btn-ghost" href="https://docseo.co.kr/" target="_blank" rel="noopener">사이트 무료 진단 받기 ↗</a>
                 </div>
                 <p class="landing__note">닥터SEO는 (주)제이커브인터렉티브가 운영합니다. 새 창으로 열립니다. 특정 생성형 AI의 언급·추천을 보장하지 않는다는 기준은 같습니다.</p>
+            </div>
+        </section>
+
+        {{-- GEO 칼럼 안내 (2026-12-08). 글 주소는 database/content/kw02/manifest.json 과 같다 --}}
+        <section id="geo-columns" class="landing__section landing__section--parchment">
+            <div class="landing__inner landing__inner--wide">
+                <span class="landing__eyebrow">Insights</span>
+                <h2 class="landing__head">GEO 업체를 알아보기 전에 읽어 둘 글</h2>
+                <p class="landing__body">GEO 최적화를 처음 검토한다면 뜻과 시작 순서, 업체를 고르는 기준부터 확인하는 편이 좋습니다. 제이커브가 직접 정리한 칼럼입니다.</p>
+                <div class="subcards">
+                    <a class="subcard" href="{{ route('insights.show', ['insight' => 'geo란-생성엔진-최적화-뜻과-seo와-다른-점']) }}"><strong>GEO란?</strong><p>생성엔진 최적화의 뜻과 SEO와 다른 점, 먼저 갖춰야 할 것.</p><span>글 읽기 →</span></a>
+                    <a class="subcard" href="{{ route('insights.show', ['insight' => 'geo-최적화-방법-시작-순서']) }}"><strong>GEO 최적화 방법</strong><p>무엇부터 할지 정하는 여섯 단계 순서.</p><span>글 읽기 →</span></a>
+                    <a class="subcard" href="{{ route('insights.show', ['insight' => 'geo-업체-고르는-법-계약-전-확인할-기준']) }}"><strong>GEO 업체 고르는 법</strong><p>계약 전에 확인할 기준과 다시 물어봐야 할 약속.</p><span>글 읽기 →</span></a>
+                    <a class="subcard" href="{{ route('insights.show', ['insight' => 'geo-최적화-사례-제이커브-구글-ai-개요']) }}"><strong>GEO 최적화 사례</strong><p>제이커브 사이트에 직접 적용한 것과 확인한 화면.</p><span>글 읽기 →</span></a>
+                    <a class="subcard" href="{{ route('insights.category', ['slug' => 'geo']) }}"><strong>GEO 칼럼 전체</strong><p>AI 검색 최적화, llms.txt까지 GEO 글을 모았습니다.</p><span>게시판 보기 →</span></a>
+                </div>
             </div>
         </section>
 

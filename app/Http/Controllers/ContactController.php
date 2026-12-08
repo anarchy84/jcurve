@@ -4,10 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Concerns\VerifiesTurnstile;
 use App\Models\Lead;
+use App\Services\LeadAlert;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
+
+use function Illuminate\Support\defer;
 
 class ContactController extends Controller
 {
@@ -101,6 +104,13 @@ class ContactController extends Controller
         $lead->save();
 
         $request->session()->forget(self::UTM_SESSION_KEY);
+
+        // 새 문의 슬랙 알림 — 응답을 보낸 뒤에 보내고, 실패해도 접수는 그대로 끝난다(웹훅 주소가 없으면 건너뜀)
+        $alert = app(LeadAlert::class);
+        if ($alert->enabled()) {
+            $alertSource = $landing ? trim($this->landingTag($request, $landing), '[]') : '일반 문의';
+            defer(fn () => $alert->send($lead, $alertSource));
+        }
 
         // 랜딩에서 보낸 문의는 그 랜딩의 폼 자리로 되돌려 접수 안내를 바로 보여 준다
         $redirect = $landing

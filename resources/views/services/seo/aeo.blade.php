@@ -25,7 +25,7 @@
     ];
 @endphp
 
-@section('title', 'AEO 답변엔진 최적화 — 질문에 답하는 콘텐츠 구조 | 제이커브인터렉티브')
+@section('title', 'AEO 최적화 업체 | 답변엔진 최적화 — 질문에 답하는 콘텐츠 구조 | 제이커브인터렉티브')
 {{-- 위치 경로·서비스 구조화 데이터(head 에서 조립) — SEO-KW-02 (2026-11-04) --}}
 @section('sd_page', 'AEO 답변엔진 최적화')
 @section('sd_crumbs', '서비스=/services|SEO=/seo/')
@@ -220,6 +220,11 @@
                 <div class="subcards">
                     <a class="subcard" href="{{ route('services.seo.geo') }}"><strong>GEO도 함께 보기</strong><p>브랜드 엔티티와 인용 근거를 생성형 AI 관점에서 정비합니다.</p><span>GEO 자세히 →</span></a>
                     <a class="subcard" href="{{ route('services.show', ['slug' => 'seo']) }}"><strong>SEO 전체 서비스</strong><p>기술·콘텐츠·신뢰·전환을 함께 보는 검색 최적화.</p><span>SEO 자세히 →</span></a>
+                    {{-- AEO 칼럼 안내 (2026-12-08). 글 주소는 database/content/kw02/manifest.json 과 같다 --}}
+                    <a class="subcard" href="{{ route('insights.show', ['insight' => 'aeo란-답변엔진-최적화-뜻과-필요한-이유']) }}"><strong>AEO란?</strong><p>답변엔진 최적화의 뜻과 필요한 이유.</p><span>글 읽기 →</span></a>
+                    <a class="subcard" href="{{ route('insights.show', ['insight' => 'aeo-geo-차이-seo와-함께-보는-법']) }}"><strong>AEO와 GEO의 차이</strong><p>SEO·AEO·GEO를 한 표로 비교합니다.</p><span>글 읽기 →</span></a>
+                    <a class="subcard" href="{{ route('insights.show', ['insight' => 'aeo-최적화-방법-질문에-답하는-콘텐츠-구조']) }}"><strong>AEO 최적화 방법</strong><p>질문에 바로 답하는 콘텐츠 구조를 만드는 순서.</p><span>글 읽기 →</span></a>
+                    <a class="subcard" href="{{ route('insights.category', ['slug' => 'aeo']) }}"><strong>AEO 칼럼 전체</strong><p>AEO 글을 한곳에 모았습니다.</p><span>게시판 보기 →</span></a>
                 </div>
             </div>
         </section>

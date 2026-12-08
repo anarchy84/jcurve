@@ -298,6 +298,14 @@
                         </details>
                     @endforeach
                 </div>
+                {{-- SEO·GEO·AEO 칼럼 안내 (2026-12-08, 추가만). 글 주소는 database/content/kw02/manifest.json 과 같다 --}}
+                <div class="subcards">
+                    <a class="subcard" href="{{ route('insights.show', ['insight' => 'seo-업체-고르는-법-계약-전-확인할-기준']) }}"><strong>SEO 업체 고르는 법</strong><p>계약 전에 물어볼 질문과 피해야 할 약속.</p><span>글 읽기 →</span></a>
+                    <a class="subcard" href="{{ route('insights.show', ['insight' => 'seo-geo-업체-같이-맡길까-따로-맡길까']) }}"><strong>SEO·GEO 업체, 같이 맡길까</strong><p>한 곳에 맡길 때와 나눠 맡길 때의 판단 기준.</p><span>글 읽기 →</span></a>
+                    <a class="subcard" href="{{ route('insights.show', ['insight' => 'seo-홈페이지-제작-업체-고르는-기준']) }}"><strong>SEO에 강한 홈페이지 제작 업체</strong><p>제작 단계에서 확인해야 할 검색 기본 항목.</p><span>글 읽기 →</span></a>
+                    <a class="subcard" href="{{ route('insights.category', ['slug' => 'geo']) }}"><strong>GEO 칼럼</strong><p>생성엔진 최적화의 뜻·방법·업체 고르는 법.</p><span>게시판 보기 →</span></a>
+                    <a class="subcard" href="{{ route('insights.category', ['slug' => 'aeo']) }}"><strong>AEO 칼럼</strong><p>답변엔진 최적화의 뜻·방법·GEO와의 차이.</p><span>게시판 보기 →</span></a>
+                </div>
             </div>
         </section>
 

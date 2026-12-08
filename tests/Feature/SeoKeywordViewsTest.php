@@ -294,7 +294,8 @@ class SeoKeywordViewsTest extends TestCase
             '/self-marketing' => ['/self-marketing', 9], // 2026-11-16 JC-RELEASE-A: /self-marketing = 새 랜딩(FAQ 9개)
             '/self-marketing/place' => ['/self-marketing/place', 6],
             '/self-marketing/shopping' => ['/self-marketing/shopping', 6],
-            '/services/seo/geo' => ['/services/seo/geo', 9],
+            // 9 → 10: 「GEO 업체는 어떤 기준으로 골라야 하나요?」를 더함 (2026-12-08, 제스토 승인 — GEO 업체 키워드 보강)
+            '/services/seo/geo' => ['/services/seo/geo', 10],
             '/solutions' => ['/solutions', 6],
             '/solutions/rankfree' => ['/solutions/rankfree', 9],
             '/solutions/leadbay' => ['/solutions/leadbay', 7],

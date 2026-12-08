@@ -11,6 +11,9 @@ class InsightCategorySeeder extends Seeder
     {
         $categories = [
             ['slug' => 'seo', 'name' => 'SEO'],
+            // GEO·AEO 게시판 (2026-12-08, 운영에는 GeoAeoInsightSeeder 가 만든다)
+            ['slug' => 'geo', 'name' => 'GEO'],
+            ['slug' => 'aeo', 'name' => 'AEO'],
             ['slug' => 'performance-marketing', 'name' => '퍼포먼스 마케팅'],
             ['slug' => 'cpa', 'name' => 'CPA 마케팅'],
             ['slug' => 'reward', 'name' => '리워드 네트워크'],

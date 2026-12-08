@@ -135,8 +135,8 @@ class KeywordInsightTest extends TestCase
         foreach ([
             '오퍼월-연동-방법-앱에-붙이는-형태와-준비할-것' => 'reward',
             '오퍼월-업체-고르는-법-플랫폼-비교-기준' => 'reward',
-            'geo-성과-측정-언급률-인용률-지표' => 'seo',
-            'ai-답변-출처가-되는-페이지-만드는-법' => 'seo',
+            'geo-성과-측정-언급률-인용률-지표' => 'geo',
+            'ai-답변-출처가-되는-페이지-만드는-법' => 'geo',
         ] as $slug => $category) {
             $this->assertDatabaseHas('insights', [
                 'slug' => $slug,

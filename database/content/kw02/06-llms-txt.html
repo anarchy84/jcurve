@@ -1,0 +1,82 @@
+<p>llms.txt는 사이트의 핵심 정보와 주요 페이지 주소를 AI가 읽기 쉬운 마크다운 텍스트 파일로 정리해 사이트 주소 바로 아래(/llms.txt)에 두자는 제안입니다. 2024년 9월 제러미 하워드(Jeremy Howard)가 제안했고 2026년 11월에 2.1판으로 고쳐졌습니다. 검색 순위를 올리는 장치가 아니라는 점부터 알고 만들어야 합니다.</p>
+
+<h2>llms.txt는 왜 나왔나요?</h2>
+<p>웹페이지는 사람을 위해 만들어집니다. 메뉴, 광고, 스크립트가 본문을 감싸고 있어서 AI가 페이지를 깨끗한 글로 바꾸기 어렵고, 사이트 전체를 한 번에 읽기에는 분량이 너무 많습니다. 그래서 "이 사이트는 무엇이고, 자세한 내용은 어느 주소에 있다"를 한 파일에 짧게 적어 두자는 것이 llms.txt의 출발점입니다.</p>
+
+<h2>robots.txt, 사이트맵과는 무엇이 다른가요?</h2>
+<table class="jc-tbl">
+<thead><tr><th>파일</th><th>읽는 쪽</th><th>담는 내용</th><th>성격</th></tr></thead>
+<tbody>
+<tr><td><strong>robots.txt</strong></td><td>크롤러</td><td>수집해도 되는 경로와 안 되는 경로</td><td>IETF 표준 트랙 문서(RFC 9309)에 정리된, 크롤러가 지키기로 한 규칙입니다</td></tr>
+<tr><td><strong>sitemap.xml</strong></td><td>검색엔진</td><td>색인해 주길 바라는 주소 목록</td><td>구글·네이버 등 검색엔진이 공식 지원합니다</td></tr>
+<tr><td><strong>llms.txt</strong></td><td>AI 에이전트와 언어 모델</td><td>사이트 요약과 핵심 문서로 가는 링크</td><td>표준이 아닌 제안입니다. 읽을지는 각 서비스가 정합니다</td></tr>
+</tbody>
+</table>
+
+<h2>llms.txt는 어떻게 만드나요?</h2>
+<p>제안 원문이 정한 순서는 아래와 같습니다. 반드시 있어야 하는 것은 맨 위의 제목 하나뿐입니다.</p>
+<ol>
+<li><strong>제목(H1)</strong> — 사이트나 프로젝트의 이름. 유일한 필수 항목입니다.</li>
+<li><strong>요약(인용문)</strong> — 나머지를 이해하는 데 필요한 핵심 정보를 짧게 적습니다.</li>
+<li><strong>기준 주소(선택)</strong> — <code>Base URL: https://…/</code> 한 줄. 아래 링크를 상대 주소로 쓸 때의 기준입니다.</li>
+<li><strong>자세한 설명(선택)</strong> — 문단이나 목록으로 덧붙이는 안내.</li>
+<li><strong>구역(H2)과 링크 목록</strong> — 구역마다 <code>[이름](주소): 설명</code> 형태의 목록을 둡니다.</li>
+</ol>
+<p>아래는 형식을 보여 주기 위한 예시입니다.</p>
+<pre><code># 예시 회사
+
+&gt; 서울에 있는 인테리어 시공 회사입니다. 주거 공간 리모델링과 상가 시공을 합니다.
+
+## 서비스
+
+- [주거 리모델링](https://example.com/services/home): 진행 순서와 시공 범위
+- [상가 시공](https://example.com/services/store): 업종별 시공 범위와 준비할 것
+
+## 회사
+
+- [회사 소개](https://example.com/about): 설립 연도, 주소, 연락처
+- [자주 묻는 질문](https://example.com/faq)
+</code></pre>
+<p>2026년 11월의 2.1판에서는 링크를 상대 주소로 쓸 수 있게 됐고, 이전 판에 있던 「Optional」 구역 규칙은 빠졌습니다. 파일은 사이트 주소 바로 아래에 두는 것이 기본이며 <code>/docs/llms.txt</code>처럼 하위 경로에도 둘 수 있습니다.</p>
+
+<h2>만들 때 무엇을 지켜야 하나요?</h2>
+<ul>
+<li><strong>화면과 같은 사실만 씁니다.</strong> 사이트에 없는 내용이나 과장된 문구를 이 파일에만 넣지 않습니다.</li>
+<li><strong>수치에는 기준 시점을 붙입니다.</strong> 언제 기준인지 없는 숫자는 틀린 정보로 옮겨질 수 있습니다.</li>
+<li><strong>대표 주소를 씁니다.</strong> 같은 내용의 주소가 여러 개라면 대표 주소 하나만 적습니다.</li>
+<li><strong>사이트가 바뀌면 함께 고칩니다.</strong> 없어진 페이지가 남아 있으면 오히려 혼란을 줍니다.</li>
+<li><strong>모든 페이지를 넣지 않습니다.</strong> 사이트를 이해하는 데 꼭 필요한 페이지만 고릅니다.</li>
+</ul>
+
+<h2>llms.txt를 만들면 AI 답변에 나오나요?</h2>
+<p>그렇게 기대하면 안 됩니다. 2026년 12월 기준으로 확인되는 내용은 아래와 같습니다.</p>
+<ul>
+<li><strong>구글</strong> — 공식 안내에서 구글 검색은 llms.txt를 쓰지 않으며, 이 파일을 만들어도 구글 검색에서의 노출이나 순위에 영향을 미치지 않는다고 밝혔습니다. AI 개요와 AI 모드도 구글 검색에 포함됩니다.</li>
+<li><strong>다른 AI 서비스</strong> — 검색 답변을 만들 때 llms.txt를 반영한다고 공식 문서로 밝힌 곳은 확인되지 않습니다.</li>
+<li><strong>실제로 쓰이는 곳</strong> — 제안 원문은 문서 제작 도구들이 이 파일을 자동으로 만들고, OpenAI·Anthropic·구글(Gemini)이 자사 개발 문서용 llms.txt를 게시하며, 크롬의 Lighthouse가 에이전트 점검 항목으로 이 파일을 확인한다고 소개합니다. Lighthouse 문서는 이 파일이 지금은 선택 사항이라고 적습니다.</li>
+</ul>
+<p>정리하면 llms.txt는 AI 에이전트가 사이트를 직접 읽을 때의 길잡이에 가깝습니다. 검색 답변에 들어가기 위한 조건은 아닙니다.</p>
+
+<h2>그래도 만들 이유가 있나요?</h2>
+<p>비용이 작고, 만드는 과정이 쓸모 있습니다. 회사 소개와 서비스 설명을 한 장으로 줄이다 보면 페이지마다 다르게 적힌 회사 정보나 오래된 설명을 발견하게 됩니다. 다만 우선순위는 낮습니다. 크롤러 접근, 글자로 읽히는 본문, 일치하는 회사 정보를 먼저 갖춘 뒤에 만들어도 늦지 않습니다.</p>
+
+<h2>자주 묻는 질문</h2>
+<h3>llms.txt를 만들면 구글 AI 개요에 노출되나요?</h3>
+<p>아닙니다. 구글은 공식 안내에서 구글 검색이 llms.txt를 쓰지 않는다고 밝혔습니다. AI 개요에 나오려면 페이지가 색인돼 있고 스니펫으로 표시될 수 있어야 합니다.</p>
+<h3>llms.txt와 robots.txt는 무엇이 다른가요?</h3>
+<p>robots.txt는 크롤러에게 수집해도 되는 경로를 알리는 규칙이고, llms.txt는 AI에게 사이트 요약과 핵심 문서의 위치를 알려 주자는 제안입니다. llms.txt로는 수집을 막거나 허용할 수 없습니다.</p>
+<h3>llms-full.txt도 만들어야 하나요?</h3>
+<p>llms-full.txt는 llms.txt 제안 원문에 없는 이름으로, 일부 문서 제작 도구가 문서 전체를 한 파일에 담을 때 쓰는 관례입니다. 일반 회사 사이트라면 꼭 만들 필요는 없습니다.</p>
+
+<h2>기대는 낮게, 내용은 정확하게</h2>
+<p>llms.txt는 넣는다고 노출이 생기는 파일이 아니라, 사이트의 핵심 정보를 정확하게 한 장으로 정리해 두는 파일입니다. 제이커브도 <a href="/llms.txt">자사 사이트의 llms.txt</a>를 같은 기준으로 운영합니다. AI 검색 전체에서 무엇이 먼저인지는 <a href="/insights/ai-검색-최적화-방법-접근-읽기-이해">AI 검색 최적화 방법</a>에서, 제이커브의 GEO 진행 방식은 <a href="/services/seo/geo">GEO 생성엔진 최적화</a> 페이지에서 볼 수 있습니다.</p>
+
+<h2>참고한 자료</h2>
+<ul>
+<li><a href="https://llmstxt.org/" target="_blank" rel="noopener">llms.txt 제안 원문 (2.1판)</a></li>
+<li><a href="https://llmstxt.org/changes.html" target="_blank" rel="noopener">llms.txt 변경 이력</a></li>
+<li><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" target="_blank" rel="noopener">구글 검색 센터, 생성형 AI 기능을 위한 웹사이트 최적화 안내</a></li>
+<li><a href="https://developer.chrome.com/docs/lighthouse/agentic-browsing/llms-txt" target="_blank" rel="noopener">크롬 Lighthouse, llms.txt 점검 항목</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9309.txt" target="_blank" rel="noopener">RFC 9309, 로봇 배제 프로토콜</a></li>
+</ul>
+<p>위 자료는 2026년 12월 8일에 확인한 내용을 기준으로 했습니다.</p>

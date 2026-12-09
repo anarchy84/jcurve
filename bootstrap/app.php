@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\CaptureContactUtm;
 use App\Http\Middleware\EnsureUserIsAdmin;
 use App\Http\Middleware\PreservePublicUrls;
 use App\Http\Responses\RankfreeConnectionError;
@@ -11,6 +12,7 @@ use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Middleware\SubstituteBindings;
+use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Route;
 use Symfony\Component\HttpFoundation\Response;
@@ -27,7 +29,12 @@ return Application::configure(basePath: dirname(__DIR__))
         },
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // 공개 주소 301 은 예전 그대로 전역 맨 앞에서 한다(세션·쿠키를 만들기 전, 라우트에 안 걸리는 주소도 포함).
+        // 이동은 쿼리를 그대로 들고 가므로, 유입 정보(utm)는 도착한 주소의 GET 에서 담으면 충분하다 — 301 응답에서 세션을 열 필요가 없다.
         $middleware->prepend(PreservePublicUrls::class);
+        // 어느 화면으로 들어와도 utm 을 세션에 담아 문의까지 따라가게 한다(SEO-SVC-01).
+        $middleware->web(append: [CaptureContactUtm::class]);
+        $middleware->appendToPriorityList(StartSession::class, CaptureContactUtm::class);
         $middleware->alias(['admin' => EnsureUserIsAdmin::class]);
         // 모델을 찾기 전에 관리자부터 가린다(회원이 없는 id 를 찔러도 404 가 아니라 403).
         $middleware->prependToPriorityList(SubstituteBindings::class, EnsureUserIsAdmin::class);

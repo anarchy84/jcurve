@@ -43,6 +43,11 @@ Route::get('/services', [PageController::class, 'services'])->name('services.ind
 Route::get('/services/marketing-support', [PageController::class, 'marketingSupport'])->name('services.marketing-support');
 Route::get('/services/seo/aeo', [PageController::class, 'seoAeo'])->name('services.seo.aeo');
 Route::get('/services/seo/geo', [PageController::class, 'seoGeo'])->name('services.seo.geo');
+Route::get('/services/seo/naver', [PageController::class, 'seoNaver'])->name('services.seo.naver');
+Route::get('/services/seo/technical', [PageController::class, 'seoTechnical'])->name('services.seo.technical');
+Route::get('/services/seo/migration', [PageController::class, 'seoMigration'])->name('services.seo.migration');
+Route::get('/services/seo/ai-visibility', [PageController::class, 'seoAiVisibility'])->name('services.seo.ai-visibility');
+Route::get('/services/seo/brand-analysis', [PageController::class, 'seoBrandAnalysis'])->name('services.seo.brand-analysis');
 Route::get('/services/seo/{sub}', [PageController::class, 'seoSub'])->name('services.seo.sub');
 Route::get('/services/cpa-marketing/{sub}', [PageController::class, 'cpaSub'])->name('services.cpa.sub');
 Route::get('/services/performance-marketing/{sub}', [PageController::class, 'performanceSub'])->name('services.performance.sub');

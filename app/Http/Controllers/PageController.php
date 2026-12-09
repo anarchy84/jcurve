@@ -64,6 +64,31 @@ class PageController extends Controller
         return view('services.seo.geo');
     }
 
+    public function seoNaver(): View
+    {
+        return view('services.seo.naver');
+    }
+
+    public function seoTechnical(): View
+    {
+        return view('services.seo.technical');
+    }
+
+    public function seoMigration(): View
+    {
+        return view('services.seo.migration');
+    }
+
+    public function seoAiVisibility(): View
+    {
+        return view('services.seo.ai-visibility');
+    }
+
+    public function seoBrandAnalysis(): View
+    {
+        return view('services.seo.brand-analysis');
+    }
+
     public function solutions(): View
     {
         return view('solutions.index');

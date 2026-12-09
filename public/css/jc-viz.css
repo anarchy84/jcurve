@@ -277,3 +277,19 @@ body.jv .section-mesh { display: none; }
 .jf-doc--form dd { display: flex; justify-content: space-between; gap: 14px; align-items: flex-start; }
 .jf-doc--form dl > div { grid-template-columns: 10em minmax(0, 1fr); }
 @media (max-width: 640px) { .jf-doc dl > div, .jf-doc--form dl > div { grid-template-columns: 1fr; } .jf-doc dt { border-right: 0; padding-bottom: 0; } }
+
+/* ── SEO 묶음 그림 보강 (2026-12-09) — 새 패턴이 아니라 기존 구성요소의 변형만 ── */
+/* 흐름 그림에서 「여기까지 못 감」 칸 */
+.jf-gate__flow span.off { border-style: dashed; color: var(--mu); font-weight: 500; }
+/* 본문 구역(밝은 배경) 안에 넣는 그림: 띠 여백·윗선·배경을 뺀다 */
+.jf.jf--in { padding: 0; border-top: 0; background: none; margin-top: clamp(24px, 3vw, 40px); }
+.jf.jf--in .jf__in { max-width: none; }
+/* 용어 정리처럼 넓게 쓰는 문서 칸 */
+.jf-doc--wide { max-width: none; }
+.jf-doc--wide dl > div { grid-template-columns: 9.5em minmax(0, 1fr); }
+.jf-doc--wide dd a { color: var(--b); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.jf-doc--wide dd a:hover { text-decoration: underline; }
+.jf-sheet td a { color: var(--b); font-weight: 700; text-decoration: none; }
+.jf-sheet td a:hover { text-decoration: underline; }
+/* 주소로 바로 올 수 있는 그림(id 가 있는 것)은 고정 탐색 줄에 가리지 않게 */
+.jf[id] { scroll-margin-top: 140px; }

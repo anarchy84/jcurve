@@ -17,6 +17,11 @@
 - [SEO 컨설팅](https://j-curve.co.kr/seo/): 구글·네이버 검색엔진 최적화
 - [AEO 답변엔진 최적화](https://j-curve.co.kr/services/seo/aeo): 질문에 답하는 콘텐츠 구조
 - [GEO 생성엔진 최적화](https://j-curve.co.kr/services/seo/geo): AI가 읽을 수 있는 페이지 정보와 엔티티 정비, 고정한 질문으로 언급률·인용률 비교
+- [네이버 SEO](https://j-curve.co.kr/services/seo/naver): 네이버 수집·색인 상태 확인과 검색어별 첫 화면 기록
+- [구글 SEO · 테크니컬 SEO](https://j-curve.co.kr/services/seo/technical): 수집·색인·렌더링을 막는 기술 문제 진단과 수정안 전달
+- [SEO 마이그레이션](https://j-curve.co.kr/services/seo/migration): 리뉴얼·도메인 이전 때 주소를 짝짓고 오픈 전후를 검사해 검색 유입 보존
+- [AI 검색 노출 모니터링](https://j-curve.co.kr/services/seo/ai-visibility): 고정한 질문으로 AI 답변 속 브랜드 언급·인용·정확성을 반복 기록
+- [브랜드 검색 분석](https://j-curve.co.kr/services/seo/brand-analysis): 검색·AI 답변·운영 채널의 브랜드 정보를 한 번에 모아 진단
 - [GEO 칼럼](https://j-curve.co.kr/insights/category/geo): GEO(생성엔진 최적화)의 뜻과 SEO와의 차이, GEO 최적화 순서, GEO 업체를 고르는 기준, AI 검색 최적화와 llms.txt를 다룬 글 모음
 - [AEO 칼럼](https://j-curve.co.kr/insights/category/aeo): AEO(답변엔진 최적화)의 뜻, AEO와 GEO의 차이, 질문에 답하는 콘텐츠 구조를 만드는 방법을 다룬 글 모음
 - [무료 SEO·GEO·AEO 진단](https://j-curve.co.kr/seo-check): 주소 하나로 온페이지와 AI 답변 최적화 점검

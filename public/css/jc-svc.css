@@ -1,0 +1,156 @@
+/*
+ * jc-svc.css — 서비스 페이지 안 문의 폼(partials/jc/svc-contact.blade.php) 전용.
+ * 빌드 없는 정적 파일이다(운영 배포에서 npm run build 가 빠져도 깨지지 않게). 이 조각을 넣은 페이지에서만 불린다.
+ * 디자인 기준: design-system.md — 인터랙션 색은 액션 블루 하나, 장식 그라디언트·그림자 없음, 입력은 .form-field 그대로.
+ */
+.jc-svc__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 56px;
+    align-items: start;
+}
+.jc-svc__intro .landing__head { margin-bottom: 16px; }
+.jc-svc__asks {
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.jc-svc__asks li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--text-muted);
+}
+.jc-svc__asks li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--primary);
+}
+.jc-svc__tel {
+    margin: 28px 0 0;
+    font-size: 15px;
+    color: var(--text-muted);
+}
+.jc-svc__tel a { color: var(--primary); font-weight: 600; margin-left: 6px; }
+
+.jc-svc__box {
+    background: var(--canvas);
+    border: 1px solid var(--hairline);
+    border-radius: 18px;
+    padding: 32px;
+}
+.jc-svc__row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 16px;
+}
+.jc-svc__form .form-field label b,
+.jc-svc__consent label b {
+    margin-left: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--primary);
+}
+.jc-svc__err {
+    margin: 0 0 20px;
+    padding: 12px 16px;
+    border: 1px solid #c64545;
+    border-radius: 12px;
+    color: #c64545;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.jc-svc__consent { margin: 4px 0 24px; font-size: 14px; color: var(--text-muted); }
+.jc-svc__consent label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 15px;
+    color: var(--ink);
+    cursor: pointer;
+}
+.jc-svc__consent input[type="checkbox"] {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    margin: 2px 0 0;
+    accent-color: var(--primary);
+}
+.jc-svc__consent [role="alert"] { margin: 8px 0 0; color: #c64545; font-size: 14px; }
+.jc-svc__consent dl {
+    margin: 12px 0 8px;
+    padding: 14px 16px;
+    background: var(--parchment);
+    border-radius: 12px;
+    font-size: 13px;
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 6px 12px;
+    line-height: 1.55;
+}
+.jc-svc__consent dt { font-weight: 600; color: var(--ink); }
+.jc-svc__consent dd { margin: 0; }
+.jc-svc__consent a { color: var(--primary); }
+
+.jc-svc__submit {
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+    min-height: 48px;
+}
+.jc-svc__fine { margin: 16px 0 0; font-size: 13px; line-height: 1.5; color: var(--text-muted); }
+
+.jc-svc__done { padding: 8px 0; }
+.jc-svc__done h3 { margin: 0 0 10px; font-size: 24px; line-height: 1.25; color: var(--ink); }
+.jc-svc__done p { margin: 0; font-size: 16px; line-height: 1.65; color: var(--text-muted); }
+.jc-svc__done:focus { outline: none; }
+
+@media (max-width: 900px) {
+    .jc-svc__grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+}
+@media (max-width: 560px) {
+    .jc-svc__box { padding: 22px 18px; border-radius: 14px; }
+    .jc-svc__row { grid-template-columns: minmax(0, 1fr); }
+    .jc-svc__consent dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    .jc-svc__consent dd { margin-bottom: 8px; }
+    .jc-svc__submit { width: 100%; justify-content: center; }
+}
+
+/* ── SEO·GEO 무료 진단 띠 (partials/jc/svc-freecheck, 2026-12-09) ── */
+.jc-free { background: #fff; color: #000; border-top: 1px solid #E6E7EA; border-bottom: 1px solid #E6E7EA; padding: clamp(28px, 4vw, 52px) var(--jc-gutter, 24px); }
+.jc-free * { box-sizing: border-box; }
+.jc-free__in { max-width: var(--jc-max, 1280px); margin: 0 auto; display: grid; grid-template-columns: 168px minmax(0, 1fr) auto; gap: 20px clamp(24px, 4vw, 56px); align-items: center; }
+.jc-free__art { display: block; width: 100%; height: auto; }
+.jc-free__copy { min-width: 0; }
+.jc-free__eyebrow { display: block; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #1E3AFF; }
+.jc-free h2 { margin: 8px 0 10px; font-size: clamp(22px, 2.5vw, 32px); line-height: 1.3; letter-spacing: -.02em; font-weight: 800; color: #000; }
+.jc-free p { margin: 0; max-width: 60ch; font-size: 15.5px; line-height: 1.7; color: #3A3D44; }
+.jc-free__act { display: grid; gap: 12px; justify-items: start; max-width: 300px; }
+.jc-free__btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; padding: 0 30px; border-radius: 100px; background: #1E3AFF; color: #fff; font-size: 17px; font-weight: 800; text-decoration: none; white-space: nowrap; transition: background-color .15s ease; }
+.jc-free__btn:hover { background: #0F27D6; color: #fff; }
+.jc-free__btn:focus-visible { outline: 3px solid #AEBBFF; outline-offset: 3px; }
+.jc-free small { font-size: 12.5px; line-height: 1.55; color: #6B7079; }
+@media (max-width: 980px) {
+    .jc-free__in { grid-template-columns: 120px minmax(0, 1fr); }
+    .jc-free__act { grid-column: 1 / -1; max-width: none; }
+}
+@media (max-width: 640px) {
+    .jc-free__in { grid-template-columns: 1fr; }
+    .jc-free__art { max-width: 150px; }
+    .jc-free__btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .jc-free__btn { transition: none; } }
+.jc-free__sub { font-size: 14px; font-weight: 700; color: #000; text-decoration: underline; text-underline-offset: 3px; }
+.jc-free__sub:hover { color: #1E3AFF; }
+/* 고정 헤더·페이지 내 탐색 줄에 가리지 않게(기존 .landing__section[id] 와 같은 값) */
+.jc-free[id] { scroll-margin-top: 140px; }

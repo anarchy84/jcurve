@@ -5,9 +5,12 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Concerns\VerifiesTurnstile;
 use App\Models\Lead;
 use App\Services\LeadAlert;
+use App\Services\Leads\ContactUtm;
+use App\Services\Seo\Publishing\PreservedPaths;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 use function Illuminate\Support\defer;
@@ -32,22 +35,20 @@ class ContactController extends Controller
         'other',
     ];
 
-    private const UTM_KEYS = [
-        'utm_source',
-        'utm_medium',
-        'utm_campaign',
-        'utm_term',
-        'utm_content',
-    ];
-
-    private const UTM_SESSION_KEY = 'contact.utm';
-
     /**
      * 광고 랜딩에서 보낸 문의 표시(source). 화면이 값을 보내지만 여기 적힌 것만 인정한다.
      * 접수 뒤 되돌아갈 곳은 받은 값이 아니라 이 목록의 라우트 이름으로만 정한다(받은 값을 주소로 쓰지 않는다 — 다른 사이트로 보내기 방지).
      */
     private const LANDING_SOURCES = [
         'lp-website' => ['route' => 'lp.website', 'anchor' => 'lp-contact', 'label' => '홈페이지 제작 랜딩'],
+        'svc-seo' => ['route' => 'services.show', 'parameters' => ['slug' => 'seo'], 'anchor' => 'svc-contact', 'label' => 'SEO 서비스 페이지'],
+        'svc-seo-aeo' => ['route' => 'services.seo.aeo', 'anchor' => 'svc-contact', 'label' => 'AEO 서비스 페이지'],
+        'svc-seo-geo' => ['route' => 'services.seo.geo', 'anchor' => 'svc-contact', 'label' => 'GEO 서비스 페이지'],
+        'svc-seo-naver' => ['route' => 'services.seo.naver', 'anchor' => 'svc-contact', 'label' => '네이버 SEO 서비스 페이지'],
+        'svc-seo-technical' => ['route' => 'services.seo.technical', 'anchor' => 'svc-contact', 'label' => '구글 SEO 서비스 페이지'],
+        'svc-seo-migration' => ['route' => 'services.seo.migration', 'anchor' => 'svc-contact', 'label' => 'SEO 마이그레이션 서비스 페이지'],
+        'svc-seo-ai-visibility' => ['route' => 'services.seo.ai-visibility', 'anchor' => 'svc-contact', 'label' => 'AI 검색 노출 모니터링 서비스 페이지'],
+        'svc-seo-brand-analysis' => ['route' => 'services.seo.brand-analysis', 'anchor' => 'svc-contact', 'label' => '브랜드 검색 분석 서비스 페이지'],
     ];
 
     /** 랜딩의 「생각하는 구성」 선택값 → 담당자가 읽을 이름. 목록에 없는 값은 버린다. */
@@ -58,17 +59,8 @@ class ContactController extends Controller
         'custom' => '맞춤 개발',
     ];
 
-    public function show(Request $request): View
+    public function show(): View
     {
-        $utm = $this->utmFromQuery($request);
-
-        if ($utm !== []) {
-            $storedUtm = $request->session()->get(self::UTM_SESSION_KEY, []);
-            $storedUtm = is_array($storedUtm) ? $storedUtm : [];
-
-            $request->session()->put(self::UTM_SESSION_KEY, array_replace($storedUtm, $utm));
-        }
-
         return view('contact');
     }
 
@@ -77,20 +69,26 @@ class ContactController extends Controller
         $landing = $this->landingSource($request);
 
         // 랜딩 폼은 연락처와 개인정보 동의를 「필수」로 안내하므로 서버에서도 같게 본다. 일반 문의(/contact)는 예전 그대로다.
-        $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'company' => ['nullable', 'string', 'max:255'],
-            'email' => ['required', 'email', 'max:255'],
-            'phone' => [$landing ? 'required' : 'nullable', 'string', 'max:50'],
-            'service_interest' => ['required', Rule::in(self::SERVICE_INTERESTS)],
-            'message' => ['required', 'string', 'max:2000'],
-        ] + ($landing ? ['privacy_agree' => ['accepted']] : []));
+        // 입력 오류로 되돌아갈 곳도 브라우저가 보낸 Referer 를 그대로 쓰지 않고 우리가 정한 주소로만 잡는다
+        // (다른 사이트로 보내기 방지 + Referer 가 없을 때 홈으로 튕겨 입력한 내용을 잃는 문제 — 검증 SEO-SVC-01 D).
+        try {
+            $validated = $request->validate([
+                'name' => ['required', 'string', 'max:255'],
+                'company' => ['nullable', 'string', 'max:255'],
+                'email' => ['required', 'email', 'max:255'],
+                'phone' => [$landing ? 'required' : 'nullable', 'string', 'max:50'],
+                'service_interest' => ['required', Rule::in(self::SERVICE_INTERESTS)],
+                'message' => ['required', 'string', 'max:2000'],
+            ] + ($landing ? ['privacy_agree' => ['accepted']] : []));
 
-        $this->verifyTurnstile($request);
+            $this->verifyTurnstile($request);
+        } catch (ValidationException $e) {
+            throw $e->redirectTo($this->errorReturnUrl($request, $landing));
+        }
 
-        $storedUtm = $request->session()->get(self::UTM_SESSION_KEY, []);
+        $storedUtm = $request->session()->get(ContactUtm::SESSION_KEY, []);
         $storedUtm = is_array($storedUtm) ? $storedUtm : [];
-        $utm = array_replace($storedUtm, $this->utmFromQuery($request));
+        $utm = array_replace($storedUtm, ContactUtm::fromQuery($request));
 
         $lead = new Lead;
         $lead->name = $validated['name'];
@@ -103,7 +101,7 @@ class ContactController extends Controller
         $lead->status = 'new';
         $lead->save();
 
-        $request->session()->forget(self::UTM_SESSION_KEY);
+        $request->session()->forget(ContactUtm::SESSION_KEY);
 
         // 새 문의 슬랙 알림 — 응답을 보낸 뒤에 보내고, 실패해도 접수는 그대로 끝난다(웹훅 주소가 없으면 건너뜀)
         $alert = app(LeadAlert::class);
@@ -114,7 +112,7 @@ class ContactController extends Controller
 
         // 랜딩에서 보낸 문의는 그 랜딩의 폼 자리로 되돌려 접수 안내를 바로 보여 준다
         $redirect = $landing
-            ? redirect()->to(route($landing['route']).'#'.$landing['anchor'])
+            ? redirect()->to($this->landingUrl($landing))
             : redirect()->route('contact');
 
         return $redirect
@@ -123,7 +121,7 @@ class ContactController extends Controller
     }
 
     /**
-     * @return array{route: string, anchor: string, label: string}|null
+     * @return array{route: string, parameters?: array<string, string>, anchor: string, label: string}|null
      */
     private function landingSource(Request $request): ?array
     {
@@ -133,35 +131,58 @@ class ContactController extends Controller
     }
 
     /**
-     * 담당자가 어느 랜딩·어느 구성으로 들어온 문의인지 알 수 있게 문의 내용 맨 앞에 붙이는 한 줄.
+     * 랜딩·서비스 화면의 폼 자리 주소. 받은 값이 아니라 허용표의 라우트 이름으로만 만든다.
      *
-     * @param  array{route: string, anchor: string, label: string}  $landing
+     * @param  array{route: string, parameters?: array<string, string>, anchor: string, label: string}  $landing
      */
-    private function landingTag(Request $request, array $landing): string
+    private function landingUrl(array $landing): string
     {
-        $plan = $request->input('plan');
-        $planLabel = is_string($plan) ? (self::LANDING_PLANS[$plan] ?? null) : null;
-
-        return '['.$landing['label'].($planLabel ? ' · 구성: '.$planLabel : '').']';
+        return PreservedPaths::path(route($landing['route'], $landing['parameters'] ?? [], false)).'#'.$landing['anchor'];
     }
 
     /**
-     * @return array<string, string>
+     * 입력 오류 때 되돌아갈 주소.
+     * - 랜딩·서비스 폼: 그 화면의 폼 자리(Referer 와 무관).
+     * - 일반 문의: Referer 가 같은 사이트일 때만 그 화면의 경로·쿼리로(주소 전체를 믿지 않고 경로만 꺼내 우리 사이트 안에서 다시 만든다),
+     *   없거나 다른 사이트면 문의 화면으로.
+     *
+     * @param  array{route: string, parameters?: array<string, string>, anchor: string, label: string}|null  $landing
      */
-    private function utmFromQuery(Request $request): array
+    private function errorReturnUrl(Request $request, ?array $landing): string
     {
-        $utm = [];
-
-        foreach (self::UTM_KEYS as $key) {
-            $value = $request->query($key);
-
-            if (! is_string($value) || trim($value) === '') {
-                continue;
-            }
-
-            $utm[$key] = mb_substr(trim($value), 0, 255);
+        if ($landing) {
+            return $this->landingUrl($landing);
         }
 
-        return $utm;
+        $referer = $request->headers->get('referer');
+        $parts = is_string($referer) ? parse_url($referer) : false;
+
+        if (
+            is_array($parts)
+            && in_array(strtolower((string) ($parts['scheme'] ?? '')), ['http', 'https'], true)
+            && strcasecmp((string) ($parts['host'] ?? ''), $request->getHost()) === 0
+        ) {
+            $path = (string) ($parts['path'] ?? '/');
+
+            // 「//다른사이트」·역슬래시처럼 브라우저가 다른 사이트로 읽을 수 있는 경로는 쓰지 않는다
+            if (str_starts_with($path, '/') && ! str_starts_with($path, '//') && ! str_contains($path, '\\')) {
+                return $path.(isset($parts['query']) ? '?'.$parts['query'] : '');
+            }
+        }
+
+        return PreservedPaths::path(route('contact', [], false));
+    }
+
+    /**
+     * 담당자가 어느 랜딩·어느 구성으로 들어온 문의인지 알 수 있게 문의 내용 맨 앞에 붙이는 한 줄.
+     *
+     * @param  array{route: string, parameters?: array<string, string>, anchor: string, label: string}  $landing
+     */
+    private function landingTag(Request $request, array $landing): string
+    {
+        $plan = $request->input('source') === 'lp-website' ? $request->input('plan') : null;
+        $planLabel = is_string($plan) ? (self::LANDING_PLANS[$plan] ?? null) : null;
+
+        return '['.$landing['label'].($planLabel ? ' · 구성: '.$planLabel : '').']';
     }
 }

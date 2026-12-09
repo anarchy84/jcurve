@@ -41,9 +41,17 @@ return [
             ['label' => '오퍼월', 'icon' => 'apps', 'href' => route('services.show', ['slug' => 'offerwall'])],
         ],
         '검색 마케팅' => [
-            ['label' => 'SEO', 'icon' => 'seo', 'href' => route('services.show', ['slug' => 'seo'])],
+            // SEO·GEO 하위 5쪽(2026-12-09 제스토 「홈페이지에 집중해서 진행해」 — SEO 묶음 서비스 확장). 헤더 메가메뉴·모바일 메뉴에 함께 나간다
+            ['label' => 'SEO', 'icon' => 'seo', 'href' => route('services.show', ['slug' => 'seo']), 'children' => [
+                ['label' => '네이버 SEO', 'href' => route('services.seo.naver')],
+                ['label' => '구글 SEO', 'href' => route('services.seo.technical')],
+                ['label' => 'SEO 마이그레이션', 'href' => route('services.seo.migration')],
+            ]],
             ['label' => 'AEO', 'icon' => 'aeo', 'href' => route('services.seo.aeo')],
-            ['label' => 'GEO', 'icon' => 'geo', 'href' => route('services.seo.geo')],
+            ['label' => 'GEO', 'icon' => 'geo', 'href' => route('services.seo.geo'), 'children' => [
+                ['label' => 'AI 검색 노출 모니터링', 'href' => route('services.seo.ai-visibility')],
+                ['label' => '브랜드 검색 분석', 'href' => route('services.seo.brand-analysis')],
+            ]],
             ['label' => '네이버 플레이스', 'icon' => 'place', 'href' => route('services.seo.sub', ['sub' => 'naver-place'])],
             ['label' => '네이버 쇼핑', 'icon' => 'shopping', 'href' => route('services.seo.sub', ['sub' => 'naver-shopping'])],
             ['label' => '쿠팡', 'icon' => 'coupang', 'href' => route('services.seo.sub', ['sub' => 'coupang'])],

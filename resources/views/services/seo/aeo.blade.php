@@ -48,8 +48,9 @@
 @section('content')
     @include('partials.jc.viz.kit')
     <main class="landing">
-        <section class="landing__hero">
+        <section class="landing__hero landing__hero--media">
             <div class="landing__hero-inner">
+                <div class="landing__hero-copy">
                 <nav class="subpage__breadcrumb" aria-label="상위 서비스">
                     <a href="{{ route('services.show', ['slug' => 'seo']) }}">SEO · AEO · GEO</a>
                 </nav>
@@ -57,9 +58,13 @@
                 <h1>질문 바로 아래, 답이 보이는 콘텐츠</h1>
                 <p class="landing__lead">사용자가 묻는 질문을 분해하고, 결론·근거·조건·다음 행동이 한 문서 안에서 명확히 연결되도록 설계합니다.</p>
                 <div class="cta-row">
-                    <a class="btn-primary" href="{{ route('contact') }}">AEO 진단 요청</a>
+                    <a class="btn-primary" href="#svc-contact">AEO 진단 요청</a>
+                    <a class="btn-ghost" href="https://docseo.co.kr/" target="_blank" rel="noopener">SEO·GEO 무료 진단 ↗</a>
                     <a class="btn-ghost" href="{{ route('seo.check') }}">무료 GEO·AEO 자가진단 →</a>
                 </div>
+                </div>
+                {{-- 히어로 일러스트(2026-12-09): 직접 그린 평면 SVG, 장식용이라 읽어 주지 않는다 --}}
+                <figure class="jc-nc-hero">@include('partials.jc.nc.hero', ['name' => 'aeo'])</figure>
             </div>
         </section>
 
@@ -74,6 +79,7 @@
                 <a href="#aeo-process">진행 과정</a>
                 <a href="#aeo-deliverables">제공 항목</a>
                 <a href="#aeo-measurement">측정·한계</a>
+                <a href="#free-check">무료 진단</a>
                 <a href="#aeo-faq">FAQ</a>
             </div>
         </nav>
@@ -147,6 +153,9 @@
                 <p class="landing__note">FAQ·HowTo 등 구조화 데이터는 실제 화면에 같은 내용이 존재하고 해당 유형의 요구사항을 충족할 때만 적용합니다.</p>
             </div>
         </section>
+
+        {{-- SEO·GEO 무료 진단 띠(2026-12-09): 닥터SEO 로 새 창 이동 --}}
+        @include('partials.jc.svc-freecheck')
 
         <section id="aeo-process" class="landing__section landing__section--parchment">
             <div class="landing__inner">
@@ -234,10 +243,24 @@
                 <h2>고객이 실제로 묻는 질문부터 정리해 보세요</h2>
                 <p class="landing__lead" style="text-align:center;color:var(--muted-on-dark);">사이트 URL과 중요한 서비스, 자주 받는 고객 질문을 알려주시면 우선 진단할 문서부터 정리하겠습니다.</p>
                 <div class="cta-row">
-                    <a class="btn-primary" href="{{ route('contact') }}">AEO 진단 요청</a>
+                    <a class="btn-primary" href="#svc-contact">AEO 진단 요청</a>
                     <a class="btn-ghost" href="{{ route('seo.check') }}">무료 GEO·AEO 자가진단 →</a>
                 </div>
             </div>
         </section>
+
+        {{-- 서비스 페이지 안 문의 폼(2026-12-09) --}}
+        @include('partials.jc.svc-contact', [
+            'source' => 'svc-seo-aeo',
+            'heading' => '자주 받는 질문부터 알려주세요',
+            'lead' => '사이트 주소와 고객에게 자주 받는 질문만 적어 주셔도 됩니다. 먼저 진단할 문서를 정리해 연락드리겠습니다.',
+            'asks' => [
+                '홈페이지 주소와 중요한 서비스',
+                '고객에게 자주 받는 질문 두세 개',
+                '지금 검색이나 AI 답변에서 아쉬운 점',
+            ],
+            'hint' => '홈페이지 주소, 중요한 서비스, 고객에게 자주 받는 질문을 아는 범위까지 적어 주세요.',
+            'button' => 'AEO 진단 요청 보내기',
+        ])
     </main>
 @endsection

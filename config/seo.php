@@ -17,7 +17,9 @@ return [
     'services' => [
         '/services/performance-marketing', '/services/cpa-marketing',
         '/services/reward-network', '/services/offerwall', '/services/seo', '/services/seo/aeo',
-        '/services/seo/geo', '/services/wordpress', '/lp/website', '/services/marketing-support',
+        '/services/seo/geo', '/services/seo/naver', '/services/seo/technical',
+        '/services/seo/migration', '/services/seo/ai-visibility', '/services/seo/brand-analysis',
+        '/services/wordpress', '/lp/website', '/services/marketing-support',
         '/solutions/rankfree', '/solutions/leadbay', '/solutions/call2sale',
         '/solutions/boostingshop', '/solutions/shopitrend',
     ],

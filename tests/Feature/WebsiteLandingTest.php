@@ -198,17 +198,18 @@ class WebsiteLandingTest extends TestCase
     {
         $this->withoutMiddleware(ProtectAgainstSpam::class);
 
-        $this->from('/lp/website')
-            ->post(route('contact.store'), $this->inquiry(['phone' => '', 'privacy_agree' => null]))
-            ->assertRedirect('/lp/website')
-            ->assertSessionHasErrors(['phone', 'privacy_agree']);
+        $response = $this->from('/lp/website')
+            ->post(route('contact.store'), $this->inquiry(['phone' => '', 'privacy_agree' => null]));
+        $response->assertStatus(302)->assertSessionHasErrors(['phone', 'privacy_agree']);
+        $this->assertSame(url('/lp/website').'#lp-contact', $response->headers->get('Location'));
         $this->assertSame(0, Lead::query()->count());
 
         // 오류로 되돌아온 랜딩은 한국어 안내를 보여 주고, 적어 둔 내용을 지우지 않는다.
         // (assertSessionHasErrors 가 세션의 오류 정보를 꺼내 쓰므로, 화면 확인은 같은 요청을 한 번 더 보낸 뒤에 한다.)
-        $this->from('/lp/website')
-            ->post(route('contact.store'), $this->inquiry(['phone' => '', 'privacy_agree' => null]))
-            ->assertRedirect('/lp/website');
+        $response = $this->from('/lp/website')
+            ->post(route('contact.store'), $this->inquiry(['phone' => '', 'privacy_agree' => null]));
+        $response->assertStatus(302);
+        $this->assertSame(url('/lp/website').'#lp-contact', $response->headers->get('Location'));
         $this->assertSame(0, Lead::query()->count());
         $this->get('/lp/website')->assertOk()
             ->assertSee('id="lp-form-error"', false)
@@ -229,12 +230,13 @@ class WebsiteLandingTest extends TestCase
         $this->withoutMiddleware(ProtectAgainstSpam::class);
 
         $junk = ['<script>'];
-        $this->from('/lp/website')
+        $response = $this->from('/lp/website')
             ->post(route('contact.store'), $this->inquiry([
                 'name' => $junk, 'company' => $junk, 'phone' => $junk, 'email' => $junk, 'message' => $junk,
                 'service_interest' => $junk, 'plan' => $junk, 'privacy_agree' => $junk,
-            ]))
-            ->assertRedirect('/lp/website');
+            ]));
+        $response->assertStatus(302);
+        $this->assertSame(url('/lp/website').'#lp-contact', $response->headers->get('Location'));
         $this->assertSame(0, Lead::query()->count());
 
         // 되돌아온 랜딩이 그 값을 찍으려다 멈추지 않고, 오류 안내와 빈 폼을 보여 준다.

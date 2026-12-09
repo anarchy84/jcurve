@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Concerns\VerifiesTurnstile;
 use App\Models\Lead;
 use App\Models\ResourceFile;
+use App\Services\Leads\ContactUtm;
 use App\Services\Leads\LeadNotifier;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -27,22 +28,11 @@ class ResourceFileController extends Controller
     /** 연락처를 남긴 뒤 이 세션에서 받을 수 있게 된 자료 번호 목록 */
     public const UNLOCK_SESSION_KEY = 'resources.unlocked';
 
-    /** 문의 폼과 같은 UTM 세션 키를 쓴다(광고로 들어온 경로를 리드에 남기기 위해) */
-    private const UTM_SESSION_KEY = 'contact.utm';
-
-    private const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
-
     public function index(Request $request): View
     {
         // 회원이 「로그인」 링크로 로그인한 뒤 이 목록으로 돌아오게 한다.
         if (! $request->user()) {
             redirect()->setIntendedUrl(route('resources.index'));
-        }
-
-        $utm = $this->utmFromQuery($request);
-        if ($utm !== []) {
-            $stored = $request->session()->get(self::UTM_SESSION_KEY, []);
-            $request->session()->put(self::UTM_SESSION_KEY, array_replace(is_array($stored) ? $stored : [], $utm));
         }
 
         return view('resources.index', [
@@ -89,7 +79,7 @@ class ResourceFileController extends Controller
         $titles = ResourceFile::published()->whereIn('id', $ids)->orderByDesc('id')->pluck('title')->all();
         $marketing = $request->boolean('marketing_agree');
 
-        $storedUtm = $request->session()->get(self::UTM_SESSION_KEY, []);
+        $storedUtm = $request->session()->get(ContactUtm::SESSION_KEY, []);
         $storedUtm = is_array($storedUtm) ? $storedUtm : [];
 
         $lead = new Lead;
@@ -104,7 +94,7 @@ class ResourceFileController extends Controller
         $lead->status = 'new';
         $lead->save();
 
-        $request->session()->forget(self::UTM_SESSION_KEY);
+        $request->session()->forget(ContactUtm::SESSION_KEY);
         $request->session()->put(
             self::UNLOCK_SESSION_KEY,
             array_values(array_unique(array_merge($this->unlockedIds($request), $ids))),
@@ -148,21 +138,5 @@ class ResourceFileController extends Controller
         $ids = $request->session()->get(self::UNLOCK_SESSION_KEY, []);
 
         return is_array($ids) ? array_values(array_map('intval', $ids)) : [];
-    }
-
-    /**
-     * @return array<string, string>
-     */
-    private function utmFromQuery(Request $request): array
-    {
-        $utm = [];
-        foreach (self::UTM_KEYS as $key) {
-            $value = $request->query($key);
-            if (is_string($value) && trim($value) !== '') {
-                $utm[$key] = mb_substr(trim($value), 0, 255);
-            }
-        }
-
-        return $utm;
     }
 }

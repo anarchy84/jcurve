@@ -568,6 +568,9 @@
                     <span class="jc-label">FREE SEO · GEO·AEO CHECK</span>
                     <h3 class="jc-display jc-h3">내 사이트, SEO와 AI 답변 최적화 몇 점일까요?</h3>
                     <p class="jc-text u-mt10 u-fs16">주소만 넣으면 온페이지 SEO(타이틀·메타·모바일)부터 GEO·AEO(구조화 데이터·스키마·답변형 구조)까지 즉석 점검합니다. 무료입니다.</p>
+                    {{-- 닥터SEO 무료 진단 버튼(2026-12-09 제스토 지시, 추가만). 위 문장·폼은 그대로 --}}
+                    <p class="jc-text u-mt18 u-fs16"><a class="jc-btn jc-btn--line jc-btn--md" href="https://docseo.co.kr/" target="_blank" rel="noopener">SEO·GEO 무료 진단 ↗</a></p>
+                    <p class="jc-text u-mt10" style="font-size:13px">사이트 전체 진단은 닥터SEO(docseo.co.kr)에서 받을 수 있습니다. 새 창으로 열립니다.</p>
                 </div>
                 <div class="jc-tool__form">
                     <label class="jc-field jc-field--light">사이트 주소

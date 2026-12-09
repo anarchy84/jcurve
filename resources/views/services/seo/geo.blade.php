@@ -69,8 +69,9 @@
 @section('content')
     @include('partials.jc.viz.kit')
     <main class="landing">
-        <section class="landing__hero">
+        <section class="landing__hero landing__hero--media">
             <div class="landing__hero-inner">
+                <div class="landing__hero-copy">
                 <nav class="subpage__breadcrumb" aria-label="상위 서비스">
                     <a href="{{ route('services.show', ['slug' => 'seo']) }}">SEO · AEO · GEO</a>
                 </nav>
@@ -78,10 +79,13 @@
                 <h1>생성형 AI가 브랜드를 혼동하지 않도록</h1>
                 <p class="landing__lead">회사·인물·서비스·근거 자료를 일관된 엔티티로 정리하고, 생성형 AI가 참고할 수 있는 명확한 디지털 자산을 구축합니다.</p>
                 <div class="cta-row">
-                    <a class="btn-primary" href="{{ route('contact') }}">GEO 진단 요청</a>
+                    <a class="btn-primary" href="#svc-contact">GEO 진단 요청</a>
                     <a class="btn-ghost" href="{{ route('seo.check') }}">무료 GEO·AEO 자가진단 →</a>
                     <a class="btn-ghost" href="{{ route('resources.index') }}">GEO 제안서 받기 →</a>
                 </div>
+                </div>
+                {{-- 히어로 일러스트(2026-12-09): 직접 그린 평면 SVG, 장식용이라 읽어 주지 않는다 --}}
+                <figure class="jc-nc-hero">@include('partials.jc.nc.hero', ['name' => 'geo'])</figure>
             </div>
         </section>
 
@@ -100,6 +104,7 @@
                 <a href="#geo-deliverables">제공 항목</a>
                 <a href="#geo-metrics">성과 지표</a>
                 <a href="#geo-monitoring">측정·한계</a>
+                <a href="#free-check">무료 진단</a>
                 <a href="#geo-faq">FAQ</a>
             </div>
         </nav>
@@ -283,6 +288,9 @@
             </div>
         </section>
 
+        {{-- SEO·GEO 무료 진단 띠(2026-12-09): 닥터SEO 로 새 창 이동 --}}
+        @include('partials.jc.svc-freecheck')
+
         <section id="geo-process" class="landing__section landing__section--parchment">
             <div class="landing__inner">
                 <span class="landing__eyebrow">Process</span>
@@ -437,6 +445,8 @@
                 <div class="subcards">
                     <a class="subcard" href="{{ route('insights.show', ['insight' => 'geo-성과-측정-언급률-인용률-지표']) }}"><strong>GEO 성과 측정 방법</strong><p>언급률보다 인용률을 보는 이유와 다섯 가지 지표의 계산 기준.</p><span>글 읽기 →</span></a>
                     <a class="subcard" href="{{ route('insights.show', ['insight' => 'ai-답변-출처가-되는-페이지-만드는-법']) }}"><strong>AI 답변의 출처가 되는 페이지</strong><p>이미지 속 글자, 구조화 데이터, 요약·Q&amp;A 블록 정비 방법.</p><span>글 읽기 →</span></a>
+                    <a class="subcard" href="{{ route('services.seo.ai-visibility') }}"><strong>AI 검색 노출 모니터링</strong><p>고정한 질문으로 언급과 인용을 반복해 기록합니다.</p><span>자세히 →</span></a>
+                    <a class="subcard" href="{{ route('services.seo.brand-analysis') }}"><strong>브랜드 검색 분석</strong><p>검색·AI 답변·운영 채널의 브랜드 정보를 한 번에 진단합니다.</p><span>자세히 →</span></a>
                     <a class="subcard" href="{{ route('services.seo.aeo') }}"><strong>AEO도 함께 보기</strong><p>사용자의 질문에 바로 답하는 콘텐츠 구조를 설계합니다.</p><span>AEO 자세히 →</span></a>
                     <a class="subcard" href="{{ route('services.show', ['slug' => 'seo']) }}"><strong>SEO 전체 서비스</strong><p>기술·콘텐츠·신뢰·전환을 함께 보는 검색 최적화.</p><span>SEO 자세히 →</span></a>
                 </div>
@@ -448,11 +458,25 @@
                 <h2>AI가 지금 우리 회사를 어떻게 설명하는지부터</h2>
                 <p class="landing__lead" style="text-align:center;color:var(--muted-on-dark);">공식 사이트와 중요한 브랜드·서비스, 확인하고 싶은 질문을 알려주시면 정보 불일치와 우선 진단 범위를 정리하겠습니다.</p>
                 <div class="cta-row">
-                    <a class="btn-primary" href="{{ route('contact') }}">GEO 진단 요청</a>
+                    <a class="btn-primary" href="#svc-contact">GEO 진단 요청</a>
                     <a class="btn-ghost" href="{{ route('seo.check') }}">무료 GEO·AEO 자가진단 →</a>
                     <a class="btn-ghost" href="{{ route('resources.index') }}">GEO 제안서 받기 →</a>
                 </div>
             </div>
         </section>
+
+        {{-- 서비스 페이지 안 문의 폼(2026-12-09) --}}
+        @include('partials.jc.svc-contact', [
+            'source' => 'svc-seo-geo',
+            'heading' => '확인하고 싶은 질문을 알려주세요',
+            'lead' => '공식 사이트 주소와 확인하고 싶은 질문만 적어 주셔도 됩니다. 정보 불일치와 우선 진단 범위를 정리해 연락드리겠습니다.',
+            'asks' => [
+                '공식 사이트 주소와 중요한 브랜드·서비스',
+                'AI에게 물었을 때 확인하고 싶은 질문 두세 개',
+                '지금 AI 답변에서 틀리거나 빠진 내용(있다면)',
+            ],
+            'hint' => '공식 사이트 주소, 중요한 브랜드·서비스, 확인하고 싶은 질문을 아는 범위까지 적어 주세요.',
+            'button' => 'GEO 진단 요청 보내기',
+        ])
     </main>
 @endsection

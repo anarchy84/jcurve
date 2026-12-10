@@ -101,7 +101,7 @@
                 </section>
 
                 {{-- 백링크 프로필 (지금은 샘플 데이터 — 유료 API 키 확보 시 실데이터로 교체) --}}
-                @isset($backlinks)
+                @if (isset($backlinks) && empty($backlinks['sample']))
                     <section class="landing__section landing__section--parchment" id="backlinks">
                         <div class="landing__inner landing__inner--wide">
                             <span class="landing__eyebrow">Backlink Profile</span>
@@ -143,10 +143,10 @@
                             </div>
                         </div>
                     </section>
-                @endisset
+                @endif
 
                 {{-- 오가닉 키워드 (샘플) --}}
-                @isset($keywords)
+                @if (isset($keywords) && empty($keywords['sample']))
                     <section class="landing__section landing__section--light" id="keywords">
                         <div class="landing__inner landing__inner--wide">
                             <span class="landing__eyebrow">Organic Keywords</span>
@@ -183,10 +183,10 @@
                             </div>
                         </div>
                     </section>
-                @endisset
+                @endif
 
                 {{-- 트래픽 추정 (샘플) --}}
-                @isset($traffic)
+                @if (isset($traffic) && empty($traffic['sample']))
                     @php($trMax = collect($traffic['trend'])->max('visits') ?: 1)
                     <section class="landing__section landing__section--parchment" id="traffic">
                         <div class="landing__inner landing__inner--wide">
@@ -232,7 +232,7 @@
                             </div>
                         </div>
                     </section>
-                @endisset
+                @endif
 
                 {{-- 백링크·키워드: 유료 데이터 영역 → 리드 전환 (어댑터 연동 시 실데이터로 교체) --}}
                 <section class="landing__section landing__section--dark has-orb">

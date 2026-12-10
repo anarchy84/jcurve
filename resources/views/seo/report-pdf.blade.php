@@ -129,7 +129,7 @@
         @endif
     @endforeach
 
-    @isset($backlinks)
+    @if (isset($backlinks) && empty($backlinks['sample']))
         <div class="sec">
             <div class="sec-title">백링크 프로필@if (! empty($backlinks['sample']))<span class="bl-badge">샘플 데이터</span>@endif</div>
             @if (! empty($backlinks['sample']))
@@ -160,9 +160,9 @@
                 </tbody>
             </table>
         </div>
-    @endisset
+    @endif
 
-    @isset($keywords)
+    @if (isset($keywords) && empty($keywords['sample']))
         <div class="sec">
             <div class="sec-title">오가닉 키워드@if (! empty($keywords['sample']))<span class="bl-badge">샘플 데이터</span>@endif</div>
             @if (! empty($keywords['sample']))
@@ -193,9 +193,9 @@
                 </tbody>
             </table>
         </div>
-    @endisset
+    @endif
 
-    @isset($traffic)
+    @if (isset($traffic) && empty($traffic['sample']))
         @php($trMax = collect($traffic['trend'])->max('visits') ?: 1)
         <div class="sec">
             <div class="sec-title">트래픽 추정@if (! empty($traffic['sample']))<span class="bl-badge">샘플 데이터</span>@endif</div>
@@ -239,7 +239,7 @@
                 </tr>
             </table>
         </div>
-    @endisset
+    @endif
 
     <div class="cta">
         <h3>백링크·키워드·경쟁사까지, 실데이터로 더 깊게</h3>

@@ -32,6 +32,7 @@
 - [오퍼월](https://j-curve.co.kr/services/offerwall): 오퍼월의 뜻과 동작 흐름, 앱 운영사의 오퍼월 도입·정산, 광고주의 CPI·CPA·CPE 오퍼월 광고 집행, 오퍼월 연동·단가 기준·앱테크와의 차이·업체 고르는 기준
 - [워드프레스 홈페이지 제작](https://j-curve.co.kr/wordpress-agency/)
 - [홈페이지 제작 · SEO · GEO 기본 설정](https://j-curve.co.kr/lp/website): 기획·디자인·개발에 SEO·GEO 기본 설정까지 포함해 만드는 홈페이지 제작. 서비스 범위, 검색엔진·AI 읽기 조건, 견적 구성과 진행 과정, 자주 묻는 질문
+- [구글 상위노출 · GEO · 네이버 플레이스](https://j-curve.co.kr/lp/seo): 구글 SEO, AI 검색 노출(GEO), 네이버 플레이스 최적화. 직접 운영하는 사이트의 실제 구글 검색·AI 답변 화면, 작업 순서, 자주 묻는 질문. 순위·노출 보장 없음
 - [네이버 플레이스 상위노출](https://j-curve.co.kr/naver-place-marketing/)
 - [네이버쇼핑 상위노출](https://j-curve.co.kr/naver-shopping-marketing/)
 - [쿠팡 상위노출](https://j-curve.co.kr/coupang/)

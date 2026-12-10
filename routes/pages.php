@@ -33,3 +33,4 @@ Route::permanentRedirect('/lp/self-marketing', '/self-marketing')->name('lp.self
 
 // 홈페이지 제작 · SEO · GEO 랜딩 (2026-12-08 제스토 지시). 광고 랜딩이면서 검색에도 노출 — 색인 허용, 사이트맵(config/seo.php)·llms 등록, 메뉴(partials/jc/menu.php 제작·지원)·서비스 전체 보기에서 연결.
 Route::view('/lp/website', 'pages.website-landing')->name('lp.website');
+Route::view('/lp/seo', 'pages.seo-landing')->name('lp.seo');

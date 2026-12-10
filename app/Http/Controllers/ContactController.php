@@ -41,6 +41,7 @@ class ContactController extends Controller
      */
     private const LANDING_SOURCES = [
         'lp-website' => ['route' => 'lp.website', 'anchor' => 'lp-contact', 'label' => '홈페이지 제작 랜딩'],
+        'lp-seo' => ['route' => 'lp.seo', 'anchor' => 'lp-contact', 'label' => 'SEO·GEO·플레이스 광고 랜딩'],
         'svc-seo' => ['route' => 'services.show', 'parameters' => ['slug' => 'seo'], 'anchor' => 'svc-contact', 'label' => 'SEO 서비스 페이지'],
         'svc-seo-aeo' => ['route' => 'services.seo.aeo', 'anchor' => 'svc-contact', 'label' => 'AEO 서비스 페이지'],
         'svc-seo-geo' => ['route' => 'services.seo.geo', 'anchor' => 'svc-contact', 'label' => 'GEO 서비스 페이지'],
@@ -59,6 +60,14 @@ class ContactController extends Controller
         'custom' => '맞춤 개발',
     ];
 
+    /** SEO 광고 랜딩의 관심 서비스 선택값 → 담당자가 읽을 이름. */
+    private const LANDING_TOPICS = [
+        'google' => '구글 상위노출(SEO)',
+        'geo' => 'AI 검색 노출(GEO)',
+        'place' => '네이버 플레이스',
+        'all' => '전부·미정',
+    ];
+
     public function show(): View
     {
         return view('contact');
@@ -67,6 +76,7 @@ class ContactController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $landing = $this->landingSource($request);
+        $isSeoLanding = $request->input('source') === 'lp-seo';
 
         // 랜딩 폼은 연락처와 개인정보 동의를 「필수」로 안내하므로 서버에서도 같게 본다. 일반 문의(/contact)는 예전 그대로다.
         // 입력 오류로 되돌아갈 곳도 브라우저가 보낸 Referer 를 그대로 쓰지 않고 우리가 정한 주소로만 잡는다
@@ -78,8 +88,11 @@ class ContactController extends Controller
                 'email' => ['required', 'email', 'max:255'],
                 'phone' => [$landing ? 'required' : 'nullable', 'string', 'max:50'],
                 'service_interest' => ['required', Rule::in(self::SERVICE_INTERESTS)],
-                'message' => ['required', 'string', 'max:2000'],
-            ] + ($landing ? ['privacy_agree' => ['accepted']] : []));
+                'message' => [$isSeoLanding ? 'nullable' : 'required', 'string', 'max:2000'],
+            ] + ($landing ? ['privacy_agree' => ['accepted']] : []) + ($isSeoLanding ? [
+                'site' => ['nullable', 'string', 'max:255'],
+                'topic' => ['nullable', Rule::in(array_keys(self::LANDING_TOPICS))],
+            ] : []));
 
             $this->verifyTurnstile($request);
         } catch (ValidationException $e) {
@@ -96,7 +109,8 @@ class ContactController extends Controller
         $lead->email = $validated['email'];
         $lead->phone = $validated['phone'] ?? null;
         $lead->service_interest = $validated['service_interest'];
-        $lead->message = $landing ? $this->landingTag($request, $landing)."\n".$validated['message'] : $validated['message'];
+        $message = $validated['message'] ?? '(남긴 말 없음)';
+        $lead->message = $landing ? $this->landingTag($request, $landing)."\n".$message : $message;
         $lead->utm = $utm === [] ? null : $utm;
         $lead->status = 'new';
         $lead->save();
@@ -106,7 +120,8 @@ class ContactController extends Controller
         // 새 문의 슬랙 알림 — 응답을 보낸 뒤에 보내고, 실패해도 접수는 그대로 끝난다(웹훅 주소가 없으면 건너뜀)
         $alert = app(LeadAlert::class);
         if ($alert->enabled()) {
-            $alertSource = $landing ? trim($this->landingTag($request, $landing), '[]') : '일반 문의';
+            // 출처에는 허용표의 문구만 넣는다. 사이트·매장 이름 같은 자유 입력은 슬랙으로 보내지 않는다.
+            $alertSource = $landing ? trim($this->landingTag($request, $landing, false), '[]') : '일반 문의';
             defer(fn () => $alert->send($lead, $alertSource));
         }
 
@@ -178,8 +193,30 @@ class ContactController extends Controller
      *
      * @param  array{route: string, parameters?: array<string, string>, anchor: string, label: string}  $landing
      */
-    private function landingTag(Request $request, array $landing): string
+    private function landingTag(Request $request, array $landing, bool $includeSite = true): string
     {
+        if ($request->input('source') === 'lp-seo') {
+            $parts = [$landing['label']];
+            $topic = $request->input('topic');
+            $topicLabel = is_string($topic) ? (self::LANDING_TOPICS[$topic] ?? null) : null;
+            if ($topicLabel !== null) {
+                $parts[] = '관심: '.$topicLabel;
+            }
+
+            $site = $request->input('site');
+            if ($includeSite && is_string($site)) {
+                // 표시 줄은 한 줄·대괄호 한 쌍만 허용한다. 제어 문자와 유니코드 줄 구분자도 공백으로 만든다.
+                $site = preg_replace('/\p{C}/u', ' ', trim($site)) ?? '';
+                $site = str_replace(['[', ']'], '', $site);
+                $site = trim(preg_replace('/\s+/u', ' ', $site) ?? '');
+                if ($site !== '') {
+                    $parts[] = '사이트: '.$site;
+                }
+            }
+
+            return '['.implode(' · ', $parts).']';
+        }
+
         $plan = $request->input('source') === 'lp-website' ? $request->input('plan') : null;
         $planLabel = is_string($plan) ? (self::LANDING_PLANS[$plan] ?? null) : null;
 

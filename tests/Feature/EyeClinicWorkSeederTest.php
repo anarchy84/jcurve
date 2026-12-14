@@ -25,7 +25,8 @@ class EyeClinicWorkSeederTest extends TestCase
         $this->get('/work')->assertOk()->assertSee($work->title)->assertDontSee('현재 공개 승인된 개별 사례가 없습니다');
         $this->get('/')->assertOk()->assertSee($work->title);
         $this->get('/work/'.EyeClinicWorkSeeder::SLUG)->assertOk()
-            ->assertSee('안과 A사')
+            ->assertSee('강남 A안과')
+            ->assertSee('홈페이지 전체 개편과 외부 백링크 배포')
             ->assertSee('직전 30일 대비')
             ->assertSee('예약이나 내원 수가 아닙니다')
             // 화면에 근거가 없는 주장은 넣지 않는다

@@ -154,3 +154,12 @@
 .jc-free__sub:hover { color: #1E3AFF; }
 /* 고정 헤더·페이지 내 탐색 줄에 가리지 않게(기존 .landing__section[id] 와 같은 값) */
 .jc-free[id] { scroll-margin-top: 140px; }
+
+/* 문의 분야 고르는 칸 — 공통 입력 스타일이 화살표를 지워서 글자 칸처럼 보인다. 화살표를 다시 그린다 */
+.jc-svc__form .form-field select {
+    padding-right: 44px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    cursor: pointer;
+}

@@ -29,7 +29,8 @@ class EyeClinicWorkSeederTest extends TestCase
             ->assertSee('홈페이지 전체 개편과 외부 백링크 배포')
             ->assertSee('직전 30일 대비')
             ->assertSee('예약이나 내원 수가 아닙니다')
-            // 화면에 근거가 없는 주장은 넣지 않는다
-            ->assertDontSee('해외');
+            // 누가 했는지와 해외 문의 증가의 출처를 함께 밝힌다
+            ->assertSee('제이커브의 협력사가 직접 진행한 프로젝트')
+            ->assertSee('협력사가 전해 준 내용');
     }
 }

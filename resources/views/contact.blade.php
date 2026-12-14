@@ -106,13 +106,19 @@
                     <label for="service_interest">관심 서비스</label>
                     <select id="service_interest" name="service_interest" required>
                         <option value="">선택</option>
+                        <optgroup label="많이 찾는 서비스">
+                            <option value="seo" @selected($selectedInterest === 'seo')>SEO (구글·네이버 검색 노출)</option>
+                            <option value="geo" @selected($selectedInterest === 'geo')>GEO · AEO (AI 답변 노출)</option>
+                            <option value="naver-place" @selected($selectedInterest === 'naver-place')>네이버 플레이스 상위노출</option>
+                            <option value="naver-shopping" @selected($selectedInterest === 'naver-shopping')>네이버 쇼핑 상위노출</option>
+                            <option value="reward-advertiser" @selected(in_array($selectedInterest, ['reward-network', 'reward-advertiser'], true))>리워드 광고 집행</option>
+                            <option value="offerwall" @selected($selectedInterest === 'offerwall')>오퍼월</option>
+                            <option value="reward-publisher" @selected($selectedInterest === 'reward-publisher')>리워드 앱 매체 제휴</option>
+                        </optgroup>
                         <optgroup label="마케팅 서비스">
                             <option value="performance-marketing" @selected($selectedInterest === 'performance-marketing')>퍼포먼스 마케팅</option>
                             <option value="cpa-marketing" @selected($selectedInterest === 'cpa-marketing')>CPA 마케팅</option>
                             <option value="cpa-insurance" @selected($selectedInterest === 'cpa-insurance')>보험 CPA · 퍼미션 DB</option>
-                            <option value="reward-advertiser" @selected(in_array($selectedInterest, ['reward-network', 'reward-advertiser'], true))>리워드 광고 집행</option>
-                            <option value="reward-publisher" @selected($selectedInterest === 'reward-publisher')>리워드 앱 매체 제휴</option>
-                            <option value="seo" @selected($selectedInterest === 'seo')>SEO · AEO · GEO</option>
                             <option value="wordpress" @selected($selectedInterest === 'wordpress')>워드프레스 제작·운영</option>
                             <option value="marketing-support" @selected($selectedInterest === 'marketing-support')>중소기업 마케팅 지원사업</option>
                         </optgroup>

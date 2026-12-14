@@ -47,7 +47,7 @@
                             <tr>
                                 <td>
                                     <time datetime="{{ $lead->created_at->toIso8601String() }}">{{ $lead->created_at->format('Y.m.d H:i') }}</time>
-                                    <span class="jc-res__meta">{{ $lead->service_interest === 'resource-download' ? '자료 받기' : '상담 문의 · '.$lead->service_interest }}</span>
+                                    <span class="jc-res__meta">{{ $lead->service_interest === 'resource-download' ? '자료 받기' : '상담 문의 · '.$lead->serviceLabel() }}</span>
                                 </td>
                                 <td>
                                     {{ $lead->name }}

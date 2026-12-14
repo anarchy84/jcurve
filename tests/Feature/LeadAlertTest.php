@@ -65,7 +65,7 @@ class LeadAlertTest extends TestCase
                 && $request->method() === 'POST'
                 && str_contains($text, '새 문의 #'.$lead->id)
                 && str_contains($text, '일반 문의')
-                && str_contains($text, '관심 서비스: seo')
+                && str_contains($text, '관심 서비스: SEO')
                 && str_contains($text, '유입: google / cpc / winter')
                 && str_contains($text, '리드 목록에서 확인하세요: '.route('admin.leads.index'))
                 && ! str_contains($text, self::NAME)
@@ -87,7 +87,7 @@ class LeadAlertTest extends TestCase
 
         Http::assertSentCount(1);
         Http::assertSent(fn (HttpRequest $request): bool => str_contains($request['text'], '— 홈페이지 제작 랜딩 · 구성: 영업·문의형')
-            && str_contains($request['text'], '관심 서비스: wordpress')
+            && str_contains($request['text'], '관심 서비스: 홈페이지·워드프레스 제작')
             && ! str_contains($request['text'], '견적이 궁금합니다')
             && ! str_contains($request['text'], self::PHONE));
     }

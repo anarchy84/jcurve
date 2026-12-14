@@ -25,18 +25,6 @@
     // ② 매대 — 마케팅 서비스 8갈래. 문구는 각 서비스 페이지의 기존 소개 문장에서 가져옴(새 주장 없음)
     $mkSub = fn ($group) => collect($jcMenu['marketing'][$group])->keyBy('label');
     $bizMarketing = [
-        ['performance', '퍼포먼스 마케팅', '전환 기준 매체 운영', '광고 마케팅', '광고비의 성적표를 매출로 받습니다',
-            '매체 숫자가 아니라 매출·유효 리드·가입 등 합의한 비즈니스 KPI를 기준으로 광고를 운영합니다.',
-            route('services.show', ['slug' => 'performance-marketing']), $mkSub('광고 마케팅')['퍼포먼스 마케팅']['children']],
-        ['cpa', 'CPA 마케팅', '유효 액션 기준 집행', '광고 마케팅', '유효 액션 기준 성과형 광고',
-            '설치·가입·구매·상담신청 등 사전에 합의한 유효 액션을 기준으로 집행합니다. 트래킹과 정산 구조까지 설계합니다.',
-            route('services.show', ['slug' => 'cpa-marketing']), $mkSub('광고 마케팅')['CPA 마케팅']['children']],
-        ['reward', '리워드 네트워크', '광고주 액션 × 앱 수익화', '광고 마케팅', '광고주 액션과 앱 수익화를 연결합니다',
-            '목표 액션을 설계하는 광고주 캠페인부터 오퍼월·리워드 지면을 운영하는 앱 매체 제휴까지 한 흐름으로 연결합니다.',
-            route('services.show', ['slug' => 'reward-network']), [
-                ['label' => '광고주 캠페인', 'href' => route('services.show', ['slug' => 'reward-network']).'#advertisers'],
-                ['label' => '앱 매체 제휴', 'href' => route('services.show', ['slug' => 'reward-network']).'#publishers'],
-            ]],
         ['seo', 'SEO · AEO · GEO', '검색·AI 답변 노출', '검색 마케팅', '검색과 AI 답변에서 발견되는 구조',
             '구글·네이버 검색 최적화부터 AEO·GEO까지. 크롤링·색인·콘텐츠·엔티티·신뢰 근거와 전환 동선을 함께 정비합니다.',
             route('services.show', ['slug' => 'seo']), [
@@ -52,6 +40,19 @@
                 ['label' => '쿠팡', 'href' => route('services.seo.sub', ['sub' => 'coupang'])],
                 ['label' => '카카오 선물하기', 'href' => route('services.seo.sub', ['sub' => 'kakao-gift'])],
             ]],
+        ['reward', '리워드 네트워크', '광고주 액션 × 앱 수익화', '광고 마케팅', '광고주 액션과 앱 수익화를 연결합니다',
+            '목표 액션을 설계하는 광고주 캠페인부터 오퍼월·리워드 지면을 운영하는 앱 매체 제휴까지 한 흐름으로 연결합니다.',
+            route('services.show', ['slug' => 'reward-network']), [
+                ['label' => '광고주 캠페인', 'href' => route('services.show', ['slug' => 'reward-network']).'#advertisers'],
+                ['label' => '앱 매체 제휴', 'href' => route('services.show', ['slug' => 'reward-network']).'#publishers'],
+                ['label' => '오퍼월', 'href' => route('services.show', ['slug' => 'offerwall'])],
+            ]],
+        ['performance', '퍼포먼스 마케팅', '전환 기준 매체 운영', '광고 마케팅', '광고비의 성적표를 매출로 받습니다',
+            '매체 숫자가 아니라 매출·유효 리드·가입 등 합의한 비즈니스 KPI를 기준으로 광고를 운영합니다.',
+            route('services.show', ['slug' => 'performance-marketing']), $mkSub('광고 마케팅')['퍼포먼스 마케팅']['children']],
+        ['cpa', 'CPA 마케팅', '유효 액션 기준 집행', '광고 마케팅', '유효 액션 기준 성과형 광고',
+            '설치·가입·구매·상담신청 등 사전에 합의한 유효 액션을 기준으로 집행합니다. 트래킹과 정산 구조까지 설계합니다.',
+            route('services.show', ['slug' => 'cpa-marketing']), $mkSub('광고 마케팅')['CPA 마케팅']['children']],
         ['backlink', '백링크', '검색 신뢰 신호 설계', '검색 마케팅', '검색을 위한 신뢰 신호 설계',
             '페이지 진단부터 출처 맥락, 앵커텍스트, 링크 상태 점검까지 단계적으로 관리합니다.',
             route('services.seo.sub', ['sub' => 'backlinks']), []],
@@ -86,13 +87,13 @@
         'convert' => '전환 극대화', 'boost' => '검색 순위 부스팅', 'search' => '검색·AI 노출', 'build' => '채널·제작',
     ];
     $goalCards = [
+        ['icon' => 'seo', 'href' => route('services.show', ['slug' => 'seo']), 'eyebrow' => '검색을 넘어 AI 답변까지', 'title' => 'SEO · AEO · GEO', 'desc' => '구글·네이버 상위노출부터 AI 검색 최적화까지. 이 사이트가 곧 포트폴리오입니다.', 'goals' => ['brand', 'search']],
+        ['icon' => 'place', 'href' => route('services.seo.sub', ['sub' => 'naver-place']), 'eyebrow' => '발견에서 방문·구매까지', 'title' => '플레이스·쇼핑 상위노출', 'desc' => '네이버 플레이스·쇼핑·쿠팡·카카오 선물하기의 검색 의도와 매장·상품 정보를 함께 정비합니다.', 'goals' => ['boost', 'search']],
+        ['icon' => 'reward', 'href' => route('services.show', ['slug' => 'reward-network']), 'eyebrow' => '대량 유입을 만드는', 'title' => '리워드 네트워크', 'desc' => '리워드 매체 네트워크로 잠재고객을 대규모로 확보합니다.', 'goals' => ['lead']],
         ['icon' => 'performance', 'href' => route('services.show', ['slug' => 'performance-marketing']), 'eyebrow' => 'ROAS로 증명하는', 'title' => '퍼포먼스 마케팅', 'desc' => 'ROAS·CPA·전환 기준으로 매체를 운용합니다. 감이 아니라 데이터로 예산을 배분합니다.', 'goals' => ['brand', 'convert']],
         ['icon' => 'cpa', 'href' => route('services.show', ['slug' => 'cpa-marketing']), 'eyebrow' => '액션당 과금하는', 'title' => 'CPA 마케팅', 'desc' => '앱 설치·회원가입·구매까지, 성과가 나온 액션 단위로만 과금합니다.', 'goals' => ['lead', 'convert']],
-        ['icon' => 'reward', 'href' => route('services.show', ['slug' => 'reward-network']), 'eyebrow' => '대량 유입을 만드는', 'title' => '리워드 네트워크', 'desc' => '리워드 매체 네트워크로 잠재고객을 대규모로 확보합니다.', 'goals' => ['lead']],
-        ['icon' => 'seo', 'href' => route('services.show', ['slug' => 'seo']), 'eyebrow' => '검색을 넘어 AI 답변까지', 'title' => 'SEO · AEO · GEO', 'desc' => '구글·네이버 상위노출부터 AI 검색 최적화까지. 이 사이트가 곧 포트폴리오입니다.', 'goals' => ['brand', 'search']],
         ['icon' => 'wordpress', 'href' => route('services.show', ['slug' => 'wordpress']), 'eyebrow' => '제작부터 운영까지', 'title' => '워드프레스 대행', 'desc' => '사이트 제작부터 SEO·유지보수까지 한 팀에서 끝냅니다.', 'goals' => ['search', 'build']],
         ['icon' => 'self', 'href' => route('self-marketing'), 'eyebrow' => '직접 주문하는', 'title' => '셀프마케팅', 'desc' => '플레이스·쇼핑 순위상승 캠페인을 이 사이트에서 직접 고르고 주문합니다.', 'goals' => ['boost']],
-        ['icon' => 'place', 'href' => route('services.seo.sub', ['sub' => 'naver-place']), 'eyebrow' => '발견에서 방문·구매까지', 'title' => '플레이스·쇼핑 상위노출', 'desc' => '네이버 플레이스·쇼핑·쿠팡·카카오 선물하기의 검색 의도와 매장·상품 정보를 함께 정비합니다.', 'goals' => ['boost', 'search']],
         ['icon' => 'rankfree', 'href' => route('solutions.rankfree'), 'eyebrow' => '순위부터 확인하는', 'title' => '랭크프리', 'desc' => '네이버 순위·시장 데이터로 지금 내 가게와 상품이 몇 등인지 먼저 확인합니다.', 'goals' => ['boost']],
     ];
     $layers = [

@@ -26,6 +26,10 @@ class ContactController extends Controller
         'reward-advertiser',
         'reward-publisher',
         'seo',
+        'geo',
+        'naver-place',
+        'naver-shopping',
+        'offerwall',
         'wordpress',
         'rankfree',
         'boostingshop',
@@ -50,6 +54,11 @@ class ContactController extends Controller
         'svc-seo-migration' => ['route' => 'services.seo.migration', 'anchor' => 'svc-contact', 'label' => 'SEO 마이그레이션 서비스 페이지'],
         'svc-seo-ai-visibility' => ['route' => 'services.seo.ai-visibility', 'anchor' => 'svc-contact', 'label' => 'AI 검색 노출 모니터링 서비스 페이지'],
         'svc-seo-brand-analysis' => ['route' => 'services.seo.brand-analysis', 'anchor' => 'svc-contact', 'label' => '브랜드 검색 분석 서비스 페이지'],
+        // 먼저 파는 상품 4종(2026-12-14 제코) — 플레이스·쇼핑 상위노출, 리워드, 오퍼월 화면 안 문의 폼
+        'svc-naver-place' => ['route' => 'services.seo.sub', 'parameters' => ['sub' => 'naver-place'], 'anchor' => 'svc-contact', 'label' => '네이버 플레이스 상위노출 페이지'],
+        'svc-naver-shopping' => ['route' => 'services.seo.sub', 'parameters' => ['sub' => 'naver-shopping'], 'anchor' => 'svc-contact', 'label' => '네이버 쇼핑 상위노출 페이지'],
+        'svc-reward' => ['route' => 'services.show', 'parameters' => ['slug' => 'reward-network'], 'anchor' => 'svc-contact', 'label' => '리워드 네트워크 페이지'],
+        'svc-offerwall' => ['route' => 'services.show', 'parameters' => ['slug' => 'offerwall'], 'anchor' => 'svc-contact', 'label' => '오퍼월 페이지'],
     ];
 
     /** 랜딩의 「생각하는 구성」 선택값 → 담당자가 읽을 이름. 목록에 없는 값은 버린다. */

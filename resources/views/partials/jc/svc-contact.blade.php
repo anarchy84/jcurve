@@ -10,9 +10,11 @@
             'asks'    => ['…', '…'],             // 「이것만 적어 주세요」 목록
             'hint'    => '…',                    // 문의 내용 칸 안내 글
             'button'  => '…',                    // 보내기 버튼 글자(없으면 「문의 보내기」)
+            'interest' => 'naver-place',         // 문의 분야(없으면 seo). ContactController::SERVICE_INTERESTS 값만
+            'interests' => ['값' => '글자', …],   // 방문자가 고르게 할 때만(리워드·오퍼월: 광고주/앱 운영사). 첫 값이 기본
         ])
 
-    - 접수는 기존 contact.store. 문의 분야는 SEO 묶음이라 `seo` 로 고정한다.
+    - 접수는 기존 contact.store. 문의 분야 기본은 `seo`, 다른 서비스는 interest·interests 로 넘긴다.
     - 연락처·개인정보 동의는 필수(서버도 같은 기준). 동의 안내 문구는 개인정보처리방침 1·3항, 랜딩(/lp/website) 폼과 같다.
     - 검증 오류 문구는 서버 기본값이 영어라 칸마다 한국어로 직접 적는다.
     - 스타일은 빌드 없는 정적 파일 public/css/jc-svc.css.
@@ -24,6 +26,8 @@
     $svcAsks = $asks ?? [];
     $svcHint = $hint ?? '홈페이지 주소와 지금 가장 답답한 점을 적어 주세요.';
     $svcButton = $button ?? '문의 보내기';
+    $svcInterests = $interests ?? [];
+    $svcInterest = $interest ?? (array_key_first($svcInterests) ?? 'seo');
     $svcTel = '02-1668-2612';
     $svcSent = session('status') === 'inquiry-received';
     $svcOld = static fn (string $key): string => is_string($value = old($key, '')) ? $value : '';
@@ -60,10 +64,24 @@
                     @csrf
                     @honeypot
                     <input type="hidden" name="source" value="{{ $svcSource }}">
-                    <input type="hidden" name="service_interest" value="seo">
+                    @if ($svcInterests === [])
+                        <input type="hidden" name="service_interest" value="{{ $svcInterest }}">
+                    @endif
 
                     @if ($errors->any())
                         <p class="jc-svc__err" role="alert" id="svc-form-error">입력한 내용을 다시 확인해 주세요.</p>
+                    @endif
+
+                    @if ($svcInterests !== [])
+                        <div class="form-field">
+                            <label for="svc-interest">문의 분야 <b>필수</b></label>
+                            <select id="svc-interest" name="service_interest" required>
+                                @foreach ($svcInterests as $value => $text)
+                                    <option value="{{ $value }}" @selected(($svcOld('service_interest') ?: $svcInterest) === $value)>{{ $text }}</option>
+                                @endforeach
+                            </select>
+                            @error('service_interest')<p role="alert">문의 분야를 선택해 주세요.</p>@enderror
+                        </div>
                     @endif
 
                     <div class="jc-svc__row">

@@ -22,7 +22,29 @@ $jcGoogleAdsHref = config('subpages.performance.items.google-ads')
 
 return [
     'marketing' => [
+        // 묶음·항목 순서: 먼저 파는 상품(SEO·GEO·플레이스·쇼핑 → 리워드·오퍼월)이 앞 (2026-12-14 제코)
+        '검색 마케팅' => [
+            // SEO·GEO 하위 5쪽(2026-12-09 제스토 「홈페이지에 집중해서 진행해」 — SEO 묶음 서비스 확장). 헤더 메가메뉴·모바일 메뉴에 함께 나간다
+            ['label' => 'SEO', 'icon' => 'seo', 'href' => route('services.show', ['slug' => 'seo']), 'children' => [
+                ['label' => '네이버 SEO', 'href' => route('services.seo.naver')],
+                ['label' => '구글 SEO', 'href' => route('services.seo.technical')],
+                ['label' => 'SEO 마이그레이션', 'href' => route('services.seo.migration')],
+            ]],
+            ['label' => 'GEO', 'icon' => 'geo', 'href' => route('services.seo.geo'), 'children' => [
+                ['label' => 'AI 검색 노출 모니터링', 'href' => route('services.seo.ai-visibility')],
+                ['label' => '브랜드 검색 분석', 'href' => route('services.seo.brand-analysis')],
+            ]],
+            ['label' => '네이버 플레이스', 'icon' => 'place', 'href' => route('services.seo.sub', ['sub' => 'naver-place'])],
+            ['label' => '네이버 쇼핑', 'icon' => 'shopping', 'href' => route('services.seo.sub', ['sub' => 'naver-shopping'])],
+            ['label' => 'AEO', 'icon' => 'aeo', 'href' => route('services.seo.aeo')],
+            ['label' => '쿠팡', 'icon' => 'coupang', 'href' => route('services.seo.sub', ['sub' => 'coupang'])],
+            ['label' => '카카오 선물하기', 'icon' => 'gift', 'href' => route('services.seo.sub', ['sub' => 'kakao-gift'])],
+            ['label' => '백링크', 'icon' => 'backlink', 'href' => route('services.seo.sub', ['sub' => 'backlinks'])],
+        ],
         '광고 마케팅' => [
+            ['label' => '리워드 네트워크', 'icon' => 'reward', 'href' => route('services.show', ['slug' => 'reward-network'])],
+            // 오퍼월 — 제이커브가 앱에 직접 붙이고 운영(대표님 2026-11-16 JC-RELEASE-A). 헤더 메가메뉴·모바일·푸터에 함께 나간다
+            ['label' => '오퍼월', 'icon' => 'apps', 'href' => route('services.show', ['slug' => 'offerwall'])],
             ['label' => '퍼포먼스 마케팅', 'icon' => 'performance', 'href' => route('services.show', ['slug' => 'performance-marketing']), 'children' => [
                 ['label' => '구글애즈', 'href' => $jcGoogleAdsHref],
                 ['label' => '네이버 GFA', 'href' => route('services.performance.sub', ['sub' => 'naver-gfa'])],
@@ -36,27 +58,6 @@ return [
                 ['label' => '코인 DB', 'href' => route('services.cpa.sub', ['sub' => 'coin'])],
                 ['label' => '퍼미션 콜 DB', 'href' => route('services.cpa.sub', ['sub' => 'permission-call'])],
             ]],
-            ['label' => '리워드 네트워크', 'icon' => 'reward', 'href' => route('services.show', ['slug' => 'reward-network'])],
-            // 오퍼월 — 제이커브가 앱에 직접 붙이고 운영(대표님 2026-11-16 JC-RELEASE-A). 헤더 메가메뉴·모바일·푸터에 함께 나간다
-            ['label' => '오퍼월', 'icon' => 'apps', 'href' => route('services.show', ['slug' => 'offerwall'])],
-        ],
-        '검색 마케팅' => [
-            // SEO·GEO 하위 5쪽(2026-12-09 제스토 「홈페이지에 집중해서 진행해」 — SEO 묶음 서비스 확장). 헤더 메가메뉴·모바일 메뉴에 함께 나간다
-            ['label' => 'SEO', 'icon' => 'seo', 'href' => route('services.show', ['slug' => 'seo']), 'children' => [
-                ['label' => '네이버 SEO', 'href' => route('services.seo.naver')],
-                ['label' => '구글 SEO', 'href' => route('services.seo.technical')],
-                ['label' => 'SEO 마이그레이션', 'href' => route('services.seo.migration')],
-            ]],
-            ['label' => 'AEO', 'icon' => 'aeo', 'href' => route('services.seo.aeo')],
-            ['label' => 'GEO', 'icon' => 'geo', 'href' => route('services.seo.geo'), 'children' => [
-                ['label' => 'AI 검색 노출 모니터링', 'href' => route('services.seo.ai-visibility')],
-                ['label' => '브랜드 검색 분석', 'href' => route('services.seo.brand-analysis')],
-            ]],
-            ['label' => '네이버 플레이스', 'icon' => 'place', 'href' => route('services.seo.sub', ['sub' => 'naver-place'])],
-            ['label' => '네이버 쇼핑', 'icon' => 'shopping', 'href' => route('services.seo.sub', ['sub' => 'naver-shopping'])],
-            ['label' => '쿠팡', 'icon' => 'coupang', 'href' => route('services.seo.sub', ['sub' => 'coupang'])],
-            ['label' => '카카오 선물하기', 'icon' => 'gift', 'href' => route('services.seo.sub', ['sub' => 'kakao-gift'])],
-            ['label' => '백링크', 'icon' => 'backlink', 'href' => route('services.seo.sub', ['sub' => 'backlinks'])],
         ],
         '제작·지원' => [
             // 홈페이지 제작 랜딩(/lp/website) — 광고 랜딩을 사이트 안에서도 쓰게(제스토 2026-12-08). 헤더·모바일·푸터에 함께 나간다

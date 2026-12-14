@@ -63,7 +63,7 @@ class LeadAlert
 
         $lines = [
             '*새 문의 #'.$lead->id.'* — '.$this->line($source, 80),
-            '관심 서비스: '.$this->line((string) $lead->service_interest, 60).' · 접수: '.$received.' (한국 시각)',
+            '관심 서비스: '.$this->line($lead->serviceLabel(), 60).' · 접수: '.$received.' (한국 시각)',
         ];
 
         $utm = is_array($lead->utm) ? $lead->utm : [];

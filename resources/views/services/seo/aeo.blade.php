@@ -252,6 +252,7 @@
         {{-- 서비스 페이지 안 문의 폼(2026-12-09) --}}
         @include('partials.jc.svc-contact', [
             'source' => 'svc-seo-aeo',
+            'interest' => 'geo',
             'heading' => '자주 받는 질문부터 알려주세요',
             'lead' => '사이트 주소와 고객에게 자주 받는 질문만 적어 주셔도 됩니다. 먼저 진단할 문서를 정리해 연락드리겠습니다.',
             'asks' => [

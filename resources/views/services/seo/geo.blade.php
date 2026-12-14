@@ -468,6 +468,7 @@
         {{-- 서비스 페이지 안 문의 폼(2026-12-09) --}}
         @include('partials.jc.svc-contact', [
             'source' => 'svc-seo-geo',
+            'interest' => 'geo',
             'heading' => '확인하고 싶은 질문을 알려주세요',
             'lead' => '공식 사이트 주소와 확인하고 싶은 질문만 적어 주셔도 됩니다. 정보 불일치와 우선 진단 범위를 정리해 연락드리겠습니다.',
             'asks' => [

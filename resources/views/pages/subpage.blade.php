@@ -30,6 +30,12 @@
     }
     $contactUrl = route('contact', $contactParams);
 
+    // 화면 안 문의 폼(config 의 contact_form) — 있으면 버튼도 상담신청 화면 대신 이 폼으로 보낸다 (2026-12-14, 플레이스·쇼핑)
+    $contactForm = is_array($page['contact_form'] ?? null) ? $page['contact_form'] : null;
+    if ($contactForm) {
+        $contactUrl = '#svc-contact';
+    }
+
     $faqSchema = $faq->isEmpty() ? null : [
         '@'.'context' => 'https://schema.org', // 키를 쪼갠 이유: 붙여 쓰면 Blade 지시어로 컴파일됨
         '@type' => 'FAQPage',
@@ -330,5 +336,9 @@
                 </div>
             </div>
         </section>
+
+        @if ($contactForm)
+            @include('partials.jc.svc-contact', $contactForm)
+        @endif
     </main>
 @endsection

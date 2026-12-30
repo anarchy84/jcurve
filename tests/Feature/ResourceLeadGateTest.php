@@ -225,6 +225,26 @@ class ResourceLeadGateTest extends TestCase
         $this->assertStringNotContainsString('문의 고객', $csv);
     }
 
+    public function test_admin_leads_list_shows_the_full_message_as_plain_text(): void
+    {
+        $message = str_repeat('가', 1900).' 끝문장 <script>alert(1)</script>';
+        Lead::create([
+            'name' => '문의 고객', 'email' => 'c@example.com', 'service_interest' => 'seo',
+            'message' => $message, 'status' => 'new',
+        ]);
+
+        $admin = User::factory()->create();
+        $admin->forceFill(['role' => 'admin'])->save();
+
+        $this->actingAs($admin)->get(route('admin.leads.index'))
+            ->assertOk()
+            ->assertSee($message)
+            ->assertDontSee('<script>alert(1)</script>', false);
+
+        $csv = $this->actingAs($admin)->get(route('admin.leads.export'))->streamedContent();
+        $this->assertStringContainsString($message, $csv);
+    }
+
     public function test_leads_screens_are_admin_only(): void
     {
         $this->get(route('admin.leads.index'))->assertRedirect(route('login'));

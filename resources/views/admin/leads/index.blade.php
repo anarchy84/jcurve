@@ -3,6 +3,7 @@
 {{--
     리드 목록 (2026-12-08) — 관리자(users.role = admin)만(라우트 auth + admin).
     - 상담 문의(/contact·랜딩)와 자료 받기(/resources) 리드를 한곳에서 본다. 최신순 50개씩.
+    - 문의 내용은 줄이지 않고 전문을 보여 준다(2026-12-30 제코). 방문자가 쓴 글이라 반드시 글자로만 출력한다({!! !!} 금지, 링크로 바꾸지 않는다).
     - 「엑셀로 받기」는 지금 고른 구분 전체를 CSV(UTF-8 BOM)로 내려준다.
     - 받는 값: $leads = LengthAwarePaginator<Lead>, $type = all|resource|contact, $types = array<key, label>,
               $resourceCount = int, $totalCount = int
@@ -33,7 +34,7 @@
             </nav>
 
             @if ($leads->count())
-                <table class="jc-table jc-res">
+                <table class="jc-table jc-res jc-leads">
                     <thead>
                         <tr>
                             <th scope="col">접수</th>
@@ -58,7 +59,7 @@
                                     <span class="jc-res__meta">{{ $lead->email }}</span>
                                 </td>
                                 <td>
-                                    <span class="jc-res__desc">{{ \Illuminate\Support\Str::limit($lead->message, 300) }}</span>
+                                    <span class="jc-res__desc">{{ $lead->message }}</span>
                                     @if ($lead->utm)
                                         <span class="jc-res__meta">{{ http_build_query($lead->utm) }}</span>
                                     @endif

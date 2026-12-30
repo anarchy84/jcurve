@@ -1194,6 +1194,9 @@ button.jc-otarget:hover { border-color: #9AA8FF; }
 .jc-res { margin-top: 0; }
 .jc-res td:first-child { width: auto; }
 .jc-res td:last-child { text-align: right; white-space: nowrap; padding-right: 0; }
+/* 리드 목록 — 문의 전문을 읽는 칸이라 왼쪽 정렬에 폭을 넉넉히 준다 */
+.jc-leads td:last-child { width: 52%; text-align: left; white-space: normal; }
+.jc-leads td:last-child .jc-res__desc { margin-top: 0; color: var(--jc-ink-2); }
 .jc-res__desc { display: block; margin-top: 6px; font-size: 15px; font-weight: 400; color: var(--jc-body); white-space: pre-line; overflow-wrap: anywhere; }
 .jc-res__meta { display: block; margin-top: 6px; font-size: 13px; font-weight: 400; color: var(--jc-muted); overflow-wrap: anywhere; }
 .jc-res__empty { padding: 48px 0; border-top: 2px solid #000; color: var(--jc-body); }
@@ -1211,6 +1214,7 @@ button.jc-otarget:hover { border-color: #9AA8FF; }
 .jc-res-err { font-size: 13px; font-weight: 400; color: var(--jc-up); }
 @media (max-width: 760px) {
     .jc-res td:last-child { text-align: left; padding: 12px 0 18px; }
+    .jc-leads td:last-child { width: auto; }
     .jc-res-form { padding: 22px 18px; }
 }
 
